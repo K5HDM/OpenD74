@@ -1,0 +1,507 @@
+K5HDM   /   TH-D74A   /   OpenD74 v0.46   /   24 Dec 2026
+
+Open OpenD74-v0.46-Guide.html for illustrated instructions and examples.
+The captures use the compiled display code with simulated radio data.
+
+This is third-party experimental firmware for the TH-D74 on Kenwood V1.11.
+Tested in software. No physical D74, Windows USB or live RF test.
+Installation can leave the radio unusable or erase settings. Use your own
+V1.11 updater and complete both parts. Earlier firmware guides are historical.
+
+This release retains v0.45 RX and TX audio. Keep the volume low for
+the first check. Menu 991 should show v0.46 after both stages.
+
+WINDOWS INSTALLATION
+
+1. Set Menu 654 to Off first. A previous On setting may survive the update.
+   Back up the radio settings, memories and the UI29A.BIN and UI29B.BIN
+   profiles under /KENWOOD/TH-D74/DMR/. Keep your v0.45 installation folder.
+   Include both UI40 and UI46 pairs if present. See CARD SETTINGS.
+   Each flash creates a new key pairing. Have your disposable test keys
+   available locally. Previous card key files do not migrate.
+2. Extract the ZIP to a new folder. Place your original TH-D74_V111_e.exe
+   beside install.py. Click the Explorer address bar, type cmd and press
+   Enter. In that folder run
+
+       py install.py --check
+
+   Confirm v0.46 and "The firmware is ready." This check only runs on the PC.
+3. Charge the battery, close MCP-D74 and other CAT programs and turn the
+   radio on normally. Connect a USB data cable. Run
+
+       py install.py
+
+   Follow both stages. Leave power and USB connected throughout the write.
+   Confirm Menu 991 shows v0.46. The PC compatibility version remains 1.11.
+4. Confirm 654 is Off and the display reads TX CLR on a normal P25 channel.
+   Check the channel, TX frequency, offsets and ID. The prior expanded TX
+   profile remains in this branch. Use only where authorized. Keep 654 Off
+   on your amateur-radio channels and hotspots.
+
+NEW IN v0.46    /    SINGLE-BAND SHORTCUTS
+
+Hold #/PF2, then press Right for Tools. Press # to turn the page.
+Press 1 through 9 from any Tools page. Left backs out.
+
+1   Hotspot banks. Tune a programmed MR first. In Tools 1 choose
+    bank A-D with keys 4-7. Press # to name it. Select a matching
+    mode with the arrows and press * to assign the current memory.
+    ENT recalls it. Zero clears just that assignment. If a memory
+    changes, check it and assign it again. Each bank now has
+
+       1 P25    2 YSF    3 D-STAR    8 NXDN    9 DMR
+
+    These are direct keys inside Hotspot. The three home keys stay
+    as before. Switching banks alone leaves the radio tuned as it is.
+    This does not configure the hotspot or send a network request.
+
+7   Dashboard. 4-7 or Up/Down switches the active bank. ENT opens its
+    memories. * renames it. P25 shows the last received group on its
+    assigned MR. YSF shows the last confirmed room ID, which can be
+    different from the current network state. Calls, time, signal
+    and errors come from calls on the active bank's matching MRs.
+    The counters restart on power-up or a changed assignment.
+
+8   User profiles. Select one of three slots with 1, 2, 3 or arrows.
+    Right names the slot. Press * then ENT to save, or ENT twice
+    to recall when idle. Left cancels. Save includes screen settings,
+    mode shortcuts, P25 groups, favorites, scan lists and hang time,
+    Auto RX and bank choice. Memory programming, bank assignments,
+    caller names, card keys and audio settings remain independent.
+
+9   Local names. Up to 32 caller overrides, shared between P25, NXDN
+    and DMR. Press 0 for a new ID. Right selects the mode. Type the
+    decimal ID and press ENT to name it. ENT edits. * then ENT removes.
+    Names override the single-band caller and Recent 20 display only.
+    They leave Soft ID, numeric IDs and the database unchanged.
+
+Names use up to 12 characters. Tap a number repeatedly to cycle its
+letters. A different key advances the cursor. Use Right between letters
+on the same key. Left and Right move the cursor. Up/Down cycle through
+characters. Press * to clear, # to cancel or ENT to save. Check Menu 677.
+
+WiRES-X cache. On YSF DV, hold #/PF2, then Right, #, #, 0 to browse
+without sending anything. If WiRES-X is open, tap 6 after the current
+request finishes. Holding 9/PF1 still sends a link check. The ordinary
+Browse rooms and Next page actions still transmit to fetch new pages.
+The cache keeps eight replies of up to 20 rooms in RAM. Use 0 for
+previous and Right for next, arrows to move, * to skip four, 5 to save a
+favorite and ENT to stage a link. Check the ID. Left cancels. Confirming
+the link sends the command. Power-off, retuning, selecting another bank
+or starting a new list can clear cached results.
+
+Priority scan. Start on an idle memory in single-band MR. Hold #/PF2,
+press 4 to open Scan Lists, then 7. Choose at least two eligible MRs.
+1 sets or removes this band's priority memory. 2 cycles the hang time
+through 2, 3, 5, 8 and 0 seconds. 3 toggles a temporary nuisance skip.
+0 clears temporary skips. 4 starts. During scan, * skips the current MR.
+ENT stops on the tuned memory. Stop the scan before using PTT.
+The idle scan alternates priority with the next eligible MR, roughly
+one step per second. It holds on active calls and waits for hang time
+before resuming. Brief transmissions can be missed. This is a separate
+scan from the native Kenwood scanner. Test with a short list first.
+
+Recent 20. Select a call, press ENT, then Right for details on reception.
+P25 shows frame errors and frame error rate when present. Other modes
+show signal bars and duration. Raw RSSI is uncalibrated. Press 1 from
+details or quality for a local alias on a numeric call.
+
+LIVE VOLUME   /   UNCHANGED FROM v0.45
+
+Hold #/PF2 on the single-band home screen. Press Right, then 6.
+The title shows "RX  7 Vol" and the active setting. Press 7 to cycle.
+
+    Enhanced   Default. Up to 1.25 times the signal level (+1.94 dB).
+    High       Up to 1.50 times the signal level (+3.52 dB).
+    Stock      Same live gain as v0.44. Press 7 for Enhanced again.
+
+One setting applies to the live speaker mix on FM, D-STAR, P25, YSF,
+NXDN and DMR. It works at the same knob position and at full volume.
+Mute stays silent. The boost applies once after the original volume
+control and tapers above half digital scale to protect the peak level.
+It does not raise the physical power limit of the speaker amplifier.
+The gain figures are electrical signal ratios in the DSP. Actual
+loudness depends on the source audio and hardware.
+
+Try Enhanced with a familiar station on K5HDM Spot at low volume.
+Compare High and Stock without moving the knob. If the speaker sounds
+strained, turn it down and use Stock. Start low again before using an
+earpiece. Gain changes ease in over up to 64 ms during live reception.
+
+This setting bypasses P25 replay, active host terminal and hotspot
+operation. The global choice is saved with your other preferences on
+a writable card. Check Menu 677 before turning off the radio.
+
+P25 REPLAY AND SMOOTHING
+
+The footer shows the two P25 settings. A valid v0.45 profile retains
+your selections. A fresh profile starts at Smooth On and Replay 100%.
+Live Vol is independent. Press 5 and 6 inside Receive tools to change
+smoothing and replay respectively.
+
+1. Select a single-band P25 group channel in DV with Auto RX off.
+   Try K5HDM Spot on TG 10200. Set a low, audible volume before
+   receiving a clear group call. Wait about a second after it ends.
+2. Hold #/PF2, press Right and then 6 to open Receive tools.
+3. Press 1 to play. The top row can show Opening briefly, then Stop.
+   Press 1 again or leave the page to stop. A live call or PTT takes
+   priority. If you see Check volume, use a low audible setting and
+   try 1 again at idle.
+4. Press 6 inside Receive tools to cycle through the levels. You can
+   change the level during playback without restarting the clip.
+
+       100%    Default. Full saved gain
+       125%    First step up
+       150%    Highest
+        65%    Same playback multiplier as v0.43
+
+   The next press of 6 returns to 100%. These are percentages of the
+   saved receive gain, subject to the existing capture limit. Actual
+   loudness depends on the call. The main knob may have no immediate
+   effect on the current clip. Use 6 to adjust replay.
+5. Press 5 for Smooth Off or On. To compare, let the clip finish,
+   toggle 5, then replay it before another call arrives. Smooth On
+   continues the phase of unvoiced sounds across P25 frame boundaries.
+   It applies to live P25 and replay independently of Tone and Leveler.
+
+The shortcut under PF2, 8, 1 uses the same P25 playback level. ENT on
+that page still controls the separate WAV player. TX audio, factory
+mic gain, P25 Menu 650 and YSF Menu 666 are unchanged.
+
+Up to 20 seconds of confirmed clear Phase 1 group voice stay in RAM.
+Private, protected and unidentified frames are excluded. The first words
+can be missing before link control arrives. A new call, retune or TG lock
+change may discard the clip. Replay does not require a card or a WAV file.
+
+OTHER RECEIVE TOOLS   /   Hold #/PF2, Right, 6
+
+  2  TG lock. The default All monitors groups subject to your RX NAC.
+     Press 2 for the active P25 group. TG L on the home screen marks
+     the lock. It waits for valid group link control, which can cost
+     the start of a call. Press 2 again to return to All. It resets
+     on a memory, frequency, band, group or mode change and on reboot.
+     Use a fixed P25 group with Auto RX off. TX and the two NACs stay
+     as programmed. The lock is an audio filter, not an access control.
+
+  3  Call quality. Review the latest voice session on the selected band.
+     Queue drops count frames the decoder could not enqueue. Underruns
+     count 0.5 ms ticks. Max gap is the longest internal interruption
+     in decoded output, in ms. Repeats are decoder repeats. A gap at
+     the end is excluded. For modes without a P25 call marker, bursts
+     less than about 750 ms apart can count together.
+
+  4  Hotspot meter. Give it several seconds of open idle receiver noise,
+     then listen for a stable P25, YSF or DMR signal. A checked DMR
+     downlink with CACH is required for DMR. After a baseline and
+     three valid samples it estimates signed RX offset in Hz. A stale
+     estimate expires after five seconds. A dash means unavailable.
+     RSSI is raw. P25 FER is live. NXDN has no offset estimate.
+     This is an experimental indicator. It never applies a correction.
+     Keep existing calibration until verified with a known reference.
+
+Other shortcuts
+
+  PF2 > Right > 2   Code history. N = P25 NAC in hex, R = NXDN RAN,
+                    DG = YSF DG-ID, CC = confirmed DMR color code.
+                    Sixteen code and frequency pairs share the list.
+                    Right swaps count and time. ENT refreshes at the top.
+                    History is in RAM. Existing NAC finder stays on PF2 > 6.
+
+  PF2 > Right > 5   RX DSP. Press 1 P25, 2 DMR, 3 YSF or 4 NXDN.
+                    Edit Tone, Auto buffer, Fade losses and Leveler.
+                    The first edit copies the current global choices.
+                    Repeat the mode number to return to Global. Press 6
+                    while viewing a mode to make it follow Global again.
+                    YSF data stays global. The UI files on the card
+                    save overrides and bank room IDs. Check Menu 677.
+
+  WiRES-X > 8       Assign the tuned YSF MR to its hotspot bank first.
+                    Hold 9/PF1 and release for a link check. A confirmed
+                    room is saved independently for banks A through D.
+                    From WiRES-X status or the action list, press 8 to
+                    stage the saved room. Verify the ID. ENT sends the
+                    link request. Up or Down cancels. Empty banks and
+                    mismatched replies never select a substitute room.
+                    Replacing or clearing a YSF assignment clears its ID.
+
+RECEIVE DSP   /   GLOBAL SETTINGS
+
+Hold #/PF2 in the single-band home view. Press Right for Tools, then 5.
+Radio > 5 opens Diagnostics. Radio > Right > 5 opens RX DSP.
+
+Up and Down select a row. ENT or Right changes it. * steps back through
+the choices. 0 resets only the highlighted row. # jumps between Tone
+and YSF data. Left returns. Menu 677 shows the card save status.
+
+1  Tone          Inherit (default), Stock, Natural, Comms, Bass Cut,
+                 Clarity. Inherit uses the existing 659 or MR tone on
+                 P25 and flat processing elsewhere. Stock forces flat
+                 tone. Natural reduces rumble and smooths peaks. Comms
+                 emphasizes the speech band. Bass Cut gives a stronger
+                 roll-off. Clarity brings consonants forward.
+2  Auto buffer   Off by default. When enabled, a playback underrun or
+                 short restart on the same receiver and mode can add
+                 about 40 ms on the next three starts. The extra hold
+                 expires on clean starts. Repeated trouble can extend it.
+                 Guard takes priority on P25 and never stacks with Auto.
+3  Fade losses   Off by default. Reduces repeated voice over up to
+                 three damaged 20 ms frames, then fades back in over
+                 about 5 ms. Missing speech cannot be reconstructed.
+4  Leveler       Off by default. Smooths speech volume with 0.5x to 2x
+                 gain, a silence gate and soft peak limiting. Start at
+                 a low speaker setting. Background noise may rise.
+5  YSF data      Soft by default. Uses symbol confidence for the FICH
+                 and data, including WiRES-X. Hard restores the former
+                 decision weights. Both modes still require checksums.
+
+The first four controls are global for the OpenD74 P25, YSF V/D2, NXDN
+and DMR receive vocoder. FM and D-STAR bypass these four controls but share
+the new live volume setting. Changing Tone overrides P25 tone choices until you return to
+Inherit. The P25 Guard timing remains independent. The original Menu
+659 and per-memory values are retained. Changes affect incoming speech
+only. Make comparisons between calls at a fixed speaker volume.
+
+For a first comparison, try Clarity by itself on a familiar talkgroup.
+Then switch only Leveler on. For the v0.44 comparison, select Stock
+with key 7 and leave the other controls as they were. For a flat
+comparison without P25 smoothing, turn Smooth Off, select
+Inherit and turn the other three audio controls off. To use the old YSF
+decision weights too, select Hard. No change to 650, 666 or mic gain.
+
+The P25 receiver checks all 24 link-control words when the first
+12 need Hamming correction. A verified Reed-Solomon result may recover
+a radio ID and group. Clean frames follow the original early path.
+This has no direct effect on voice bits or the separate Soft ID field.
+
+DSP COUNTERS   /   HOLD #/PF2, THEN 5, THEN 0
+
+Press * for the next page. Left from a DSP page returns to the main
+Diagnostics view. Counters are cumulative since power-on. A channel
+change does not clear them. A dash means no DSP report is available.
+
+  Sync / headers   Attempts to bridge a missed sync across P25, YSF
+                   and NXDN, plus failed P25 NID, YSF FICH and NXDN
+                   LICH checks on the displayed band. A bridged frame
+                   can still decode successfully.
+  Frame errors     P25 LC fixed counts accepted fallback decodes,
+                   including parity-verified inner corrections. LC bad
+                   includes rejected or unsupported calls. YSF data bad
+                   counts failed callsign data checks. DMR LC bad
+                   counts rejected DMR link-control blocks.
+  Voice            Repeated parameters, underrun ticks, extra adaptive
+                   holds and dropped queue entries for both bands.
+                   A single gap can increment the underrun count many
+                   times. These figures do not measure RF bit errors.
+  Peak time        Existing DSP counters scaled using the firmware's
+                   278.4 ticks per microsecond. RX work and Vocoder are
+                   both-band peaks from completed reporting windows.
+                   YSF stage is the local band's longest decode stage.
+                   Times overlap. Never sum the three. 1023+ is the cap.
+                   The nominal audio block is 500 microseconds. RX work
+                   excludes some hook tasks and may include interrupts.
+                   Use trends with underruns, not as a CPU load meter.
+
+WIRES-X   /   SINGLE-BAND YSF DV
+
+Room downloads can now show Block and Frame numbers while waiting.
+Data error indicates a failed data or header check. Page gap indicates
+a broken sequence, invalid layout or an incomplete handoff. Checking
+means the DSP submitted a candidate for validation. Only a matching,
+valid reply opens results. No added commands or automatic retries.
+
+Hold 9/PF1 and release for the existing one-shot link check. Up and Down
+show four actions at once. Left exits the status panel. # returns from
+the action list to the link check. ENT on the large WiRES-X logo sends
+a fresh check. Wait for a matching report before relying on a room ID.
+
+From the WiRES-X status screen or action list
+
+   0 or Right    Recent rooms, up to ten distinct confirmed IDs
+   1             Enter a five-digit room ID
+   2             Find by name
+   3             Browse results or request the directory
+   4             Favorites, up to twenty room IDs
+   5             Save the last linked room
+   7             Native Menu 660, including a fresh Browse all rooms
+   8             Recall the last confirmed room for this bank. ENT sends.
+
+Browse with 3. If it says Confirm, press ENT to send. A valid reply
+opens Room Results. For a new unfiltered request with cached results,
+use 7 and Browse all rooms. In Room Results, from the first row, Up twice
+goes to Next, Up once to Previous. On a page row marked ENT TX, tap and
+release ENT once. Leave the keypad alone while the radio waits. A valid
+nonempty reply opens the results at the top. There is no automatic retry.
+A retune, a new key, a busy screen or a long active call cancels that
+automatic return. Use 3 to reopen cached results. A rate-limited or
+silent gateway may not reply. Independent native 660/663 still use the
+manual flow without PF1. Keep PTT released when browsing.
+
+A room selection stages a request. Check the ID before pressing ENT to
+send. Up or Down cancels. With a favorite or recent selection, Left
+cancels and restores the same list row. The existing physical PTT can
+also send an armed command. A local label is not gateway confirmation.
+
+In either list, * advances four rows and Left returns. Right on Recent
+saves the selected room. Right on Favorites opens Rename, Move up,
+Move down and Delete. A full list never overwrites another room. Confirm
+deletion with ENT or cancel with Left. Native Menu 664 can recall all 20.
+In Rename, Up/Down change a character, Left/Right move the cursor, and
+2-9 jump to the first letter on the key. 0 is space and 1 enters 1.
+* cuts from the cursor to the end. ENT saves and # cancels. Names have
+16 positions. The original five digits are kept intact.
+Favorites and Recents are shared across channels. IDs are gateway-local.
+Verify room numbers if you switch hotspots.
+
+RADIO   /   SINGLE BAND
+
+Hold #/PF2. Press # to advance a four-row page or use Up/Down to scroll.
+ENT opens the selection. Left goes back. The three assigned soft keys
+and the existing number shortcuts still work. Right from Radio opens
+Tools. Press # for pages 2 and 3. Use 1 through 9 from any Tools page.
+
+   Tools 1   Hotspot banks A-D. Keys 4/5/6/7 select the active bank.
+             All four retain their v0.45 assignments. # edits a bank name.
+             Tune an existing MR, open the bank, select its matching
+             mode and press * to save. Repeat once per desired memory.
+             Use 1 P25, 2 YSF, 3 D-STAR, 8 NXDN, 9 DMR or press ENT to
+             recall. 0 clears the highlighted slot. Switching bank alone
+             does not retune. These are local MR assignments. Network
+             profiles on the hotspot itself stay unchanged.
+   Tools 2   Code history. Right toggles time and count.
+   Tools 3   P25 swap pair. Select A/B with Up or Down. Type 1-65535
+             or use Right to copy the active P25 group. * erases a digit.
+             ENT saves each side. Use distinct groups. Default 10200 and
+             10202. The Swap TG action on Tools page 1 or a soft key
+             selects B from A, or A from any other group. PTT is manual.
+   Tools 4   P25 RX audio for this memory. ENT advances, * goes back and
+             0 restores Menu 659. Each MR starts on Use 659. Dual display
+             and VFO use Menu 659. No TX processing change.
+   Tools 5   RX DSP. Also available by pressing 5 in Tools 4.
+   Tools 6   Receive tools. Use 1 through 4 or select a row and ENT.
+   Radio 5   Diagnostics. Press * for two 48-sample graphs and again
+             for DSP pages. Upper is raw RSSI. Lower is the running P25
+             bad-frame percentage for the current call. A gap means no
+             valid live P25 sample. The graph samples on UI updates in
+             Diagnostics. It is not a BER instrument or calibrated timer.
+
+APX White shows shortcut badges, a high-contrast selection and blue
+action strips. All four themes keep the four-row layout and shortcuts.
+The original Kenwood menus, native input editors and dual display retain
+their original layout.
+
+CARD SETTINGS
+
+Keep a writable microSD in the radio. Check Menu 677 before power-off.
+Back up the UI files in /KENWOOD/TH-D74/DMR/. Work on a copy.
+
+Current preferences load from the latest valid UI46A.BIN or UI46B.BIN.
+If both are absent, v0.46 can still read UI40 and older files. Until
+the first v0.46-only edit, writes use UI40 as before. Saving a bank name,
+extra MR, priority or hang setting, local name or user profile starts
+UI46. Each save alternates the 12,512-byte files with CRC and readback.
+One copy after the first save is normal. UI40 stops changing once the
+migration is active. Later UI40 edits do not merge into UI46.
+
+A damaged newest copy can fall back to the other valid copy. If both
+are damaged, preferences stop saving. Power down and back them up before
+restoring known good UI files. For rollback, v0.45 reads UI40 and ignores
+UI46. The old version cannot see new preferences. Keep both pairs.
+UI files contain no keys. Never restore old key records with settings.
+
+P25 CONTROLS
+
+   654  P25 AES TX    Global Off or On. Receiving does not change this.
+   657  P25 TX Key    A or B. Defaults to A. Selected independently of RX.
+   658  P25 RX Key    Auto by KID (default), A only or B only.
+   659  P25 RX Audio  Stock (default), Natural, Guard +40 ms, Natural + Guard.
+
+Change selections with PTT released between calls. Select with ENT. The
+key preferences apply across P25 channels. A/B here are key slots, independent
+of VFO bands A/B. Menus 655 and 656 remain the memory RX and TX NACs.
+
+With RX DSP set to Inherit and the new switches off, try Natural.
+Compare at a fixed volume.
+It reduces rumble, adds a little presence at 1.65 kHz and gently limits
+voice peaks. Natural alone uses no AGC. If words still break up or an opening syllable
+gets cut, compare Natural + Guard. Guard delays playback by 40 ms to absorb
+late delivery. It cannot restore undecoded frames. Guard alone retains
+the original tone. Stock restores the legacy P25 audio and timing.
+Menus 650 and 666 are still the P25 and YSF TX levels. Leave them alone
+for this comparison. No need to change the factory mic setting.
+
+TWO SAVED TEST KEYS
+
+Use the new utility in this folder. Keep a writable microSD in the radio,
+wait for startup and use normal USB CAT mode with one radio connected.
+Keep PTT released. Close the installer and other CAT programs. Run each
+line in turn. Use a different KID and a different disposable key per slot.
+
+       py D74_A12_Key.py save A
+       py D74_A12_Key.py save B
+       py D74_A12_Key.py status
+
+Enter each KID as decimal 1 through 65535 or as 0x-prefixed hex. Enter
+the 64 hex digits at the hidden prompt. Do not put keys on the command line,
+in chat, or in screenshots. Save replaces the chosen slot. Confirm both
+KIDs and TX/RX, power off normally, turn on and run status again. Look
+for "Restored from card" on both lines. Loading never turns 654 on.
+If any save or USB cleanup fails, power off, correct the problem and
+recheck both slots before use. A card write may have succeeded even if
+the RAM load did not. After an error, never assume the slot is empty.
+
+In Auto by KID, an AES-256 P25 Phase 1 call selects the loaded matching
+slot. Pinning RX to one slot rejects the other. Clear calls are unaffected.
+An unknown ID stays muted. An ID match does not authenticate the key.
+A wrong key with the matching ID can produce noise. Start at low volume.
+Auto RX mode matching and 658 are separate features. The manual Auto RX
+reply shortcut is still for clear calls only. It never copies a key.
+
+On the fixed P25 single-band screen, AES A/B is your selected TX slot.
+RX AESa or RX AESb is the slot used for that received call. LOCK A or
+LOCK B means secure voice is unavailable. Check the KID, slot status,
+source ID and target. With secure selected, an empty or RX-only slot
+blocks voice and never switches to clear or to the other slot. The
+radio can still key a carrier. Do not use LOCK as a transmitter inhibit.
+
+OTHER SLOT COMMANDS
+
+   py D74_A12_Key.py load B     Temporary TX/RX test key
+   py D74_A12_Key.py rx B       Temporary RX-only test key
+   py D74_A12_Key.py clear B    Clear this slot in RAM for this boot
+   py D74_A12_Key.py forget B   Clear RAM and remove this slot's saved file
+
+Substitute A to act on A. Check status after changes. Temporary operations
+leave saved records intact. Deletion does not guarantee physical erasure.
+Power cycling restores saved keys. A missing card leaves both empty on
+a fresh boot. Removing the card while running does not clear RAM.
+The TX limit is 4096 superframe reservations per slot per session.
+An exhausted slot becomes RX only. Power cycle with the paired card or
+load again for a new session. The other slot retains its own count.
+
+The paired files P25K39A.BIN and P25K39B.BIN are under /KENWOOD/TH-D74/DMR/.
+Each has its own changing session counter. Never clone, roll back or rename
+these records. Re-enroll after a reinstall. The old P25A12.BIN is ignored.
+If a corrupted file prevents a new save, power down and remove only the
+affected record using a card reader, then enroll the slot again.
+The debug interface allows memory access. USB and RAM can expose secrets.
+Anyone with the radio and card can use both slots. Use only disposable
+test material and a trusted computer. No production key storage or OTAR.
+
+RECOVERY
+
+If a write is in progress, keep the cable and power connected. If the
+installer has stopped with an error, follow its recovery prompts and
+complete both stages before operating the radio. For a nonbooting radio
+the project uses programming mode. Power off, hold PTT and 1 at power-on
+and run the installer again. For stock Kenwood V1.11 use
+
+       py install.py --stock
+
+To return to v0.45, set 654 Off and run its original installer for both
+parts. Recheck your settings and re-enroll any needed test key with that
+version's utility. Never mix the ARM and DSP from different builds.
+
+The full source ZIP includes older NXDN, Auto RX and A/B indicator
+guides. Use the current installation and card instructions above.
+The verification/v046
+folder contains the software checks for this release.
