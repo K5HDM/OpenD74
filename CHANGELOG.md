@@ -1,5 +1,20 @@
 # Changelog
 
+## K5HDM OpenD74 v1.00 and OpenD74-Studio (2026-12-24)
+
+- Promote the v0.47 build to v1.00. Update Menu 991, firmware header, installer, USB checks, release detection and documentation. Preserve the Kenwood V1.11 PC compatibility response and UI47 card format.
+- OpenD74-Studio for Windows x64 includes a guided installer, a live LCD viewer, layout and startup controls, bulk zone edits, D74/D75 memory comparison, channel CSV import and optional release alerts.
+- Back up your card and radio before installing. Set Menu 654 to Off. Reinstallation renews pairing, so re-enroll any saved test keys. The release remains experimental.
+
+### Firmware features since v0.46
+
+- Menu 671 adds Harris Light and Harris Dark for single-band operation. Retain the four original themes, per-memory overrides and day/night schedule.
+- Tools page 4 adds 12 recent memories, four named scan lists, favorite zones and keypad memory search.
+- Tools page 5 adds offline YSF room search, optional Last Heard history, 32 per-memory P25 group overrides and zone or hotspot startup recall.
+- UI47 uses an alternating card pair, retains previous formats and stores no voice samples. History starts off.
+- Support checked RGB565 display capture for OpenD74-Studio. Preserve the older snapshot commands.
+- Keep the installed DSP byte-identical to v0.46. No RX or TX audio changes. Main ARM space remaining is 4,128 bytes, with a separate 384 bytes in CAT.
+
 ## K5HDM v0.46 (2026-12-24)
 
 - Name each of four hotspot banks. Keep all three existing slots and add NXDN and DMR per bank.

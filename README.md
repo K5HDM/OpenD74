@@ -1,46 +1,55 @@
-# OpenD74 v0.46 for the Kenwood TH-D74A
+# K5HDM OpenD74 v1.00
 
-**[Download D74v046-full.zip](https://github.com/K5HDM/OpenD74/releases/download/v0.46/D74v046-full.zip)** · [Complete offline guide](https://github.com/K5HDM/OpenD74/raw/refs/heads/main/OpenD74-v0.46-Complete-Guide.html) · [Installation and recovery](START%20HERE.txt) · [Changelog](CHANGELOG.md)
+Custom firmware for the **Kenwood TH-D74A** and **OpenD74-Studio**, a portable Windows x64 application for installing firmware, programming memories and managing the microSD card.
 
-This experimental K5HDM build runs on Kenwood V1.11. The full ZIP contains the installer, firmware patch, source code, codeplug editor, lookup databases, illustrated guides and verification logs. The original Kenwood updater is required separately.
+**[Download OpenD74-Studio for Windows](https://github.com/K5HDM/OpenD74/releases/download/v1.00/OpenD74-Studio-v1.00-x64.exe)** · [Illustrated installation guide (PDF)](https://github.com/K5HDM/OpenD74/releases/download/v1.00/K5HDM-OpenD74-v1.00-Screens-and-Setup.pdf) · [All v1.00 downloads](https://github.com/K5HDM/OpenD74/releases/tag/v1.00)
 
-## Before you flash
+| Harris Light | Harris Dark |
+| :---: | :---: |
+| ![P25 receive in Harris Light](Harris-Light.png) | ![P25 receive in Harris Dark](Harris-Dark.png) |
 
-Flashing can erase settings or leave the radio unusable. Read [START HERE.txt](START%20HERE.txt) first. Set Menu 654 to **Off** and back up the radio and microSD settings. Keep the previous installer folder for recovery.
+The firmware renderer shows a simulated P25 call. **Menu 671** adds Harris Light and Harris Dark alongside Amber, Green, Blue and APX White. The optional day and night schedule changes a Harris layout at 07:00 and 19:00.
 
-1. Download **D74v046-full.zip** from [Releases](https://github.com/K5HDM/OpenD74/releases/tag/v0.46). If you downloaded the repository ZIP, extract the full ZIP inside it as well.
-2. Extract the full package into a fresh folder. Put your own `TH-D74_V111_e.exe` next to `install.py`.
-3. In that folder, run `py install.py --check` on Windows. This prepares the images without writing to the radio.
-4. Confirm that the installer reports **v0.46** and **The firmware is ready.** Follow the two installation stages in [START HERE.txt](START%20HERE.txt), then verify **v0.46** in Menu 991.
+## Choose a download
 
-The offline guide is a searchable manual. Download the HTML file and open it in a browser. The working codeplug editor is in the full ZIP.
-
-## What changed in v0.46
-
-From the single-band home screen, hold **#/PF2** to open Radio. Press **Right** for Tools.
-
-| Feature | Shortcut |
+| What you want | Download |
 | --- | --- |
-| Four named banks for P25, YSF, D-STAR, NXDN and DMR | Tools → 1 |
-| Active bank dashboard | Tools → 7 |
-| Three operating profiles | Tools → 8 |
-| Up to 32 local caller names | Tools → 9 |
-| Eight cached WiRES-X pages without a link check | Tools → # → # → 0 on YSF DV |
-| Priority scan | Radio → 4 → 7 |
-| Signal and error details for a call | Recent 20 → select call → ENT → Right |
+| Install and program from Windows x64 | [OpenD74-Studio EXE](https://github.com/K5HDM/OpenD74/releases/download/v1.00/OpenD74-Studio-v1.00-x64.exe) with the v1.00 patch and Python runtime |
+| The same EXE plus Studio source, tests and build instructions | [OpenD74-Studio ZIP](https://github.com/K5HDM/OpenD74/releases/download/v1.00/OpenD74-Studio-v1.00-x64.zip) |
+| Firmware source, command-line installer, editor, directories and verification logs | [K5HDM OpenD74 full ZIP](https://github.com/K5HDM/OpenD74/releases/download/v1.00/K5HDM-OpenD74-v1.00-full.zip) |
+| Just the command-line installer, patch and utilities | [Compact firmware ZIP](https://github.com/K5HDM/OpenD74/releases/download/v1.00/K5HDM-OpenD74-v1.00.zip) |
+| Operating instructions | [Offline HTML handbook](https://github.com/K5HDM/OpenD74/releases/download/v1.00/K5HDM-OpenD74-v1.00-Guide.html) · [Setup and recovery](START%20HERE.txt) · [Changelog](CHANGELOG.md) |
 
-The v0.45 DSP image and RX and TX audio are unchanged. Keep the volume low for your first check. See [the changelog](CHANGELOG.md) for changes to display memory and saved settings.
+## Install on a TH-D74A
 
-## Verification
+**This is experimental firmware and an unsigned Windows beta.** Flashing can erase settings or leave a radio unusable. Read the [illustrated guide](https://github.com/K5HDM/OpenD74/releases/download/v1.00/K5HDM-OpenD74-v1.00-Screens-and-Setup.pdf) first. You can use **Open sample** in Studio to explore the editor without connecting a radio.
 
-The release package passed the offline installer check. The generated ARM and DSP images matched the packaged checksums. The ZIP includes software test logs under `verification/v046/`. Physical radio operation, Windows USB flashing and live RF performance remain unverified for this build.
+1. Keep a copy of the [original Kenwood V1.11 updater](https://www.kenwood.com/i/products/info/amateur/thd74_update_e.html). Studio accepts the original ZIP or `TH-D74_V111_e.exe`. Kenwood firmware is not bundled.
+2. Back up the radio and card. Set Menu 654 to Off if available. Each installation creates a new pairing for saved test keys. Keep your previous release for recovery.
+3. Charge the battery, close other COM software and connect the normally powered D74 by direct USB. Use **COM + AF/IF Output** in Menu 980.
+4. Run OpenD74-Studio. Choose **Firmware → Prepare v1.00** and select the Kenwood file. Check the target and both templates before clicking **Start installation**. The stock option restores Kenwood V1.11.
+5. At each of the two programming prompts, switch off, hold **PTT + 1**, then switch on. Release the keys when Firmware Programming Mode appears. Never interrupt an active write. After both stages, restart normally when prompted.
+6. Check **Menu 991 → v1.00**. Verify your channel, shift, ID and clear transmit setting before use. Keep the volume low for the first check.
 
-SHA-256 for `D74v046-full.zip`
+Use only frequencies, power levels and modes authorized for your station. The expanded transmit profile from earlier K5HDM builds remains present. Leave encryption off on amateur channels and hotspots. The bench key tools are experimental. Keep backups private.
 
-```text
-b7ff82f67f5872089c7573a1c70026b3c80902ca2e10e8f8309db16679a1d9ff
-```
+## What's new since v0.46
 
-## Credits and licensing
+From a single-band memory, hold and release **#/PF2**, then press **Right** for Tools. Tap **#** three times for page 4 or four times for page 5.
 
-K5HDM's build is based on [OpenD74 by cspencer49519 and contributors](https://github.com/cspencer49519/OpenD74). OpenD74 is distributed under [GPL v2 or later](LICENSE). The full archive includes the original project notes, acknowledgments and third-party license notices. This is an independent community project.
+| Tools 4 | Tools 5 |
+| --- | --- |
+| **1** Recall recent channels | **5** Search YSF rooms by name |
+| **2** Name four scan lists | **6** Save up to 20 Last Heard summaries without audio |
+| **3** Recall favorite zones | **7** Set P25 talkgroups by memory |
+| **4** Search channel names | **8** Choose a startup zone or hotspot |
+
+OpenD74-Studio adds a guided installer, LCD mirroring, card display and startup preferences, zone and bulk edits, channel CSV import, selective TH-D74/TH-D75 memory import and optional GitHub release alerts. The TH-D75 is a file source only. Live programming targets the D74 running K5HDM v1.00.
+
+## Verification and source
+
+The two firmware builds produced identical patches and image templates. The 1 MiB DSP template is unchanged from v0.46 and v0.47. Both firmware ZIPs passed an extracted installer check. The 16 firmware test groups and 14 Studio tests ran offline. Windows launch, physical USB writes, live RF and on-radio performance still need field testing.
+
+[SHA-256 checksums](SHA256SUMS.txt) · [Previous v0.46 release](https://github.com/K5HDM/OpenD74/releases/tag/v0.46)
+
+This independent K5HDM build is based on [OpenD74 by cspencer49519 and contributors](https://github.com/cspencer49519/OpenD74). The full firmware archive includes the original source, acknowledgments and licenses. OpenD74 is distributed under [GPL v2 or later](LICENSE). The Studio ZIP contains its GPL v3 source, build instructions and third-party notices in `Source/app/NOTICES.txt`.

@@ -1,6 +1,6 @@
-K5HDM   /   TH-D74A   /   OpenD74 v0.46   /   24 Dec 2026
+K5HDM   /   TH-D74A   /   OpenD74 v1.00   /   24 Dec 2026
 
-Open OpenD74-v0.46-Guide.html for illustrated instructions and examples.
+Open OpenD74-v1.00-Guide.html for illustrated instructions and examples.
 The captures use the compiled display code with simulated radio data.
 
 This is third-party experimental firmware for the TH-D74 on Kenwood V1.11.
@@ -8,15 +8,15 @@ Tested in software. No physical D74, Windows USB or live RF test.
 Installation can leave the radio unusable or erase settings. Use your own
 V1.11 updater and complete both parts. Earlier firmware guides are historical.
 
-This release retains v0.45 RX and TX audio. Keep the volume low for
-the first check. Menu 991 should show v0.46 after both stages.
+This release retains v0.46 RX and TX audio. Keep the volume low for
+the first check. Menu 991 should show v1.00 after both stages.
 
 WINDOWS INSTALLATION
 
 1. Set Menu 654 to Off first. A previous On setting may survive the update.
    Back up the radio settings, memories and the UI29A.BIN and UI29B.BIN
-   profiles under /KENWOOD/TH-D74/DMR/. Keep your v0.45 installation folder.
-   Include both UI40 and UI46 pairs if present. See CARD SETTINGS.
+   profiles under /KENWOOD/TH-D74/DMR/. Keep your v0.46 installation folder.
+   Include UI40, UI46 and UI47 pairs if present. See CARD SETTINGS.
    Each flash creates a new key pairing. Have your disposable test keys
    available locally. Previous card key files do not migrate.
 2. Extract the ZIP to a new folder. Place your original TH-D74_V111_e.exe
@@ -25,23 +25,78 @@ WINDOWS INSTALLATION
 
        py install.py --check
 
-   Confirm v0.46 and "The firmware is ready." This check only runs on the PC.
+   Confirm v1.00 and "The firmware is ready." This check only runs on the PC.
 3. Charge the battery, close MCP-D74 and other CAT programs and turn the
    radio on normally. Connect a USB data cable. Run
 
        py install.py
 
    Follow both stages. Leave power and USB connected throughout the write.
-   Confirm Menu 991 shows v0.46. The PC compatibility version remains 1.11.
+   Confirm Menu 991 shows v1.00. The PC compatibility version remains 1.11.
 4. Confirm 654 is Off and the display reads TX CLR on a normal P25 channel.
    Check the channel, TX frequency, offsets and ID. The prior expanded TX
    profile remains in this branch. Use only where authorized. Keep 654 Off
    on your amateur-radio channels and hotspots.
 
-NEW IN v0.46    /    SINGLE-BAND SHORTCUTS
+NEW IN v1.00
+
+Menu 671 adds Harris Light and Harris Dark for the single-band home
+screen. Amber, Green, Blue and APX White remain available. The radio
+keeps the original base theme in its codeplug. A Harris selection
+is saved on microSD. Check Menu 677 after changing it. If a memory
+has its own theme, use 0 on that theme row under MR display to follow
+the global choice. Turn Night mode Off to hold one Harris layout.
+With the schedule on and a valid clock, Harris Light runs 07:00 to
+18:59. Harris Dark runs the rest of the day. Native menus are unchanged.
+
+Start from a single-band memory. Hold #/PF2, release, then press Right
+to open Tools. Tap # three times for page 4 or four times for page 5.
+Keys 1 through 8 work on either new page. Up/Down and ENT also work.
+Tools pages 1 through 3 keep their previous shortcuts.
+
+1   Recent channels. Recall one of the last 12 distinct memories with
+    ENT. The current memory is first. The list resets at power-off.
+2   Name scan lists. Select a list and press ENT. Type a name up to
+    12 characters. Press ENT to save. Clear a name for the default.
+3   Favorite zones. * toggles the current zone. 0 removes the selected
+    favorite. Press ENT to recall the selected zone.
+4   Find channel. Enter part of a memory name. ENT searches MR 000 to
+    999. Select a result and press ENT to tune. * starts a new search.
+5   Find YSF room. Search the first 16 characters of each name in the
+    card's YSFROOMS.DB. Press Right to continue through matching pages.
+    * searches again. ENT uses the usual WiRES-X room action on YSF.
+    Searching is local. Linking uses the radio. This directory is a
+    snapshot, so a match does not prove a room is active.
+6   Save Last Heard. ENT toggles saving up to 20 call summaries on the
+    card. Default Off. No recordings or keys are stored in this log.
+    Turning Off clears the log in the next saved copy. Previous card
+    files and backups can contain identifiable call activity.
+7   P25 MR override. Use an idle P25 group memory. Type a talkgroup
+    1 to 65535 and press ENT, or press ENT to save the current quick
+    selection. * restores the programmed talkgroup. Up to 32 overrides.
+    Review the assignment after reprogramming the memory.
+8   Startup profile. Select normal resume, the current zone or a
+    previously paired hotspot memory in the selected bank. Press ENT.
+    The recall needs a valid, idle single-band MR. It never keys PTT
+    or sends a room link. The three existing user profiles remain.
+
+Typing with the keypad
+Press a digit repeatedly to cycle letters. Press Right before the next
+letter on the same digit. Left moves back. Up and Down cycle characters.
+* clears the field. ENT accepts it. # cancels.
+
+OpenD74-Studio v1.00 for Windows x64
+Use Display & logo to stage a Harris layout on the card. Startup &
+memory edits the startup selection, favorite zones, list names, history
+and P25 overrides. Tools > Live display reads repeated USB snapshots
+in normal radio mode. Stop it before programming. The software also
+supports selective merging, CSV import, TH-D75 memory conversion,
+bulk changes, zone drag and drop, and GitHub release alerts.
+
+EXISTING TOOLS        /    SINGLE-BAND SHORTCUTS
 
 Hold #/PF2, then press Right for Tools. Press # to turn the page.
-Press 1 through 9 from any Tools page. Left backs out.
+Press 1 through 9 from Tools pages 1 through 3. Left backs out.
 
 1   Hotspot banks. Tune a programmed MR first. In Tools 1 choose
     bank A-D with keys 4-7. Press # to name it. Select a matching
@@ -357,7 +412,7 @@ RADIO   /   SINGLE BAND
 Hold #/PF2. Press # to advance a four-row page or use Up/Down to scroll.
 ENT opens the selection. Left goes back. The three assigned soft keys
 and the existing number shortcuts still work. Right from Radio opens
-Tools. Press # for pages 2 and 3. Use 1 through 9 from any Tools page.
+Tools. Press # for pages 2 and 3. Use 1 through 9 on pages 1 to 3.
 
    Tools 1   Hotspot banks A-D. Keys 4/5/6/7 select the active bank.
              All four retain their v0.45 assignments. # edits a bank name.
@@ -394,18 +449,16 @@ CARD SETTINGS
 Keep a writable microSD in the radio. Check Menu 677 before power-off.
 Back up the UI files in /KENWOOD/TH-D74/DMR/. Work on a copy.
 
-Current preferences load from the latest valid UI46A.BIN or UI46B.BIN.
-If both are absent, v0.46 can still read UI40 and older files. Until
-the first v0.46-only edit, writes use UI40 as before. Saving a bank name,
-extra MR, priority or hang setting, local name or user profile starts
-UI46. Each save alternates the 12,512-byte files with CRC and readback.
-One copy after the first save is normal. UI40 stops changing once the
-migration is active. Later UI40 edits do not merge into UI46.
-
-A damaged newest copy can fall back to the other valid copy. If both
-are damaged, preferences stop saving. Power down and back them up before
-restoring known good UI files. For rollback, v0.45 reads UI40 and ignores
-UI46. The old version cannot see new preferences. Keep both pairs.
+The newest valid UI47A.BIN or UI47B.BIN takes priority. Each is 13,488
+bytes including header and CRC. New settings start these files on
+the first v1.00-specific change. OpenD74-Studio v1.00 exports UI47. With no
+UI47 pair the radio reads UI46, then UI40 or earlier formats. The two
+files alternate on saves. One file after the first save is normal.
+Older formats stay on the card. Later edits in an older copy do not
+merge into the current format. If one file fails validation, the other
+valid copy is used. If neither validates, saving stops. Back up the
+card and restore a known good pair before editing again. For rollback
+keep UI46 and the earlier formats. Version 0.46 ignores UI47.
 UI files contain no keys. Never restore old key records with settings.
 
 P25 CONTROLS
@@ -497,11 +550,11 @@ and run the installer again. For stock Kenwood V1.11 use
 
        py install.py --stock
 
-To return to v0.45, set 654 Off and run its original installer for both
+To return to v0.46, set 654 Off and run its original installer for both
 parts. Recheck your settings and re-enroll any needed test key with that
 version's utility. Never mix the ARM and DSP from different builds.
 
 The full source ZIP includes older NXDN, Auto RX and A/B indicator
 guides. Use the current installation and card instructions above.
-The verification/v046
+The verification/v100
 folder contains the software checks for this release.
