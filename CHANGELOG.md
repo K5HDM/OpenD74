@@ -1,6 +1,19 @@
 # Changelog
 
-## K5HDM OpenD74 v1.00 and OpenD74-Studio (2026-12-24)
+## K5HDM OpenD74 v1.00 · 26 December 2026
+
+This refresh brings the v0.52 firmware to the public v1.00 release. The earlier v1.00 used v0.47. Both show v1.00 in Menu 991. Look for **Menu 686** and **Enhanced** on the P25 Leveler line to confirm this update.
+
+- **P25 receive audio** adds Enhanced and Strong leveling alongside Off and Standard. Start with Enhanced. The P25 manual gain, per-memory trim and replay volume remain separate.
+- **Receive tools** include a live level meter, two call snapshots, signal history, a bank overview, the last local transmit summary and up to 40 seconds of eligible clear P25 replay. Recent 20 adds channel, talkgroup and favorite-caller filters.
+- **Soft ID** has a separate eight-character editor in Menu 686. Menu 651 still enables it. Clear the text to follow MY.
+- **Auto RX** pauses competing decoders on the same band during confirmed P25 voice. The custom single-band display filters stray Kenwood mode-icon repaints.
+- **OpenD74-Studio** keeps its portable Windows installer, programming tools, live display, card editor and stock recovery. The shared patch is also in both firmware ZIPs. Use the current Studio with UI51 settings.
+- The DSP image matches v0.52 byte for byte. Only the programming header and Menu 991 version strings changed in the ARM image. Installation and audio tests were performed in software. Radio and Windows hardware validation is pending.
+
+Back up the entire microSD card and your radio before updating. Reinstallation creates a new pairing. Keep the original V1.11 updater locally. See [START HERE](START%20HERE.txt) for installation and recovery.
+
+## First v1.00 release, based on v0.47 (24 December 2026)
 
 - Promote the v0.47 build to v1.00. Update Menu 991, firmware header, installer, USB checks, release detection and documentation. Preserve the Kenwood V1.11 PC compatibility response and UI47 card format.
 - OpenD74-Studio for Windows x64 includes a guided installer, a live LCD viewer, layout and startup controls, bulk zone edits, D74/D75 memory comparison, channel CSV import and optional release alerts.

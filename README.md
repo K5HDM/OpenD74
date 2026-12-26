@@ -4,6 +4,8 @@ Custom firmware for the **Kenwood TH-D74A** and **OpenD74-Studio**, a portable W
 
 **[Download OpenD74-Studio for Windows](https://github.com/K5HDM/OpenD74/releases/download/v1.00/OpenD74-Studio-v1.00-x64.exe)** · [Illustrated installation guide (PDF)](https://github.com/K5HDM/OpenD74/releases/download/v1.00/K5HDM-OpenD74-v1.00-Screens-and-Setup.pdf) · [All v1.00 downloads](https://github.com/K5HDM/OpenD74/releases/tag/v1.00)
 
+**Updated 26 December 2026** · Both public builds say v1.00 in Menu 991. The updated radio has **Menu 686** and **P25 Leveler → Enhanced**. If those are missing, download the refreshed installer even if Studio reports v1.00. Check for **P25 Enhanced** in its Firmware panel.
+
 | Harris Light | Harris Dark |
 | :---: | :---: |
 | ![P25 receive in Harris Light](Harris-Light.png) | ![P25 receive in Harris Dark](Harris-Dark.png) |
@@ -29,11 +31,31 @@ The firmware renderer shows a simulated P25 call. **Menu 671** adds Harris Light
 3. Charge the battery, close other COM software and connect the normally powered D74 by direct USB. Use **COM + AF/IF Output** in Menu 980.
 4. Run OpenD74-Studio. Choose **Firmware → Prepare v1.00** and select the Kenwood file. Check the target and both templates before clicking **Start installation**. The stock option restores Kenwood V1.11.
 5. At each of the two programming prompts, switch off, hold **PTT + 1**, then switch on. Release the keys when Firmware Programming Mode appears. Never interrupt an active write. After both stages, restart normally when prompted.
-6. Check **Menu 991 → v1.00**. Verify your channel, shift, ID and clear transmit setting before use. Keep the volume low for the first check.
+6. Check **Menu 991 → v1.00** and **Menu 686 → Soft ID**. Verify your channel, shift, ID and clear transmit setting before use. Keep the volume low for the first check.
 
 Use only frequencies, power levels and modes authorized for your station. The expanded transmit profile from earlier K5HDM builds remains present. Leave encryption off on amateur channels and hotspots. The bench key tools are experimental. Keep backups private.
 
-## What's new since v0.46
+## P25 receive tools
+
+Start with the volume down. From the single-band home screen, hold **#/PF2** and release it.
+
+| To change | Press |
+| --- | --- |
+| P25 Leveler | **Right → 5 → 1 → Down × 3 → ENT**. Choose **Enhanced** to start. |
+| Replay level, global volume or live P25 gain | **Right → 6** then **6**, **7** or **8**, respectively |
+| Live P25 level meter | **Right → 6 → 9 → 1** |
+| P25 speaker gain on a memory | **Right → 6 → 9 → 4** |
+| P25 Soft ID text | **Menu 686**. Leave it blank to follow MY. **Menu 651** enables it. |
+
+Off and Standard keep the previous Off and On choices. Enhanced allows up to ±9 dB of gain correction and Strong up to ±12 dB. Strong may bring up background noise. The leveler only affects received P25 speech, including replay. Use Menu 677 to check saving. Keep a backup of the new UI51 files and the previous settings.
+
+This update also extends eligible clear P25 replay to 40 seconds, adds call and signal comparisons, filters Recent 20, reduces competing Auto RX work during P25 and addresses the stray FM icon on the single-band display.
+
+| Enhanced leveler | Live P25 meter |
+| :---: | :---: |
+| ![Emulated P25 leveler](P25-Leveler.png) | ![Emulated P25 meter](P25-Meter.png) |
+
+## Display and navigation
 
 From a single-band memory, hold and release **#/PF2**, then press **Right** for Tools. Tap **#** three times for page 4 or four times for page 5.
 
@@ -48,7 +70,9 @@ OpenD74-Studio adds a guided installer, LCD mirroring, card display and startup 
 
 ## Verification and source
 
-The two firmware builds produced identical patches and image templates. The 1 MiB DSP template is unchanged from v0.46 and v0.47. Both firmware ZIPs passed an extracted installer check. The 16 firmware test groups and 14 Studio tests ran offline. Windows launch, physical USB writes, live RF and on-radio performance still need field testing.
+Two clean builds produced identical patches and templates. The DSP matches v0.52 byte for byte. Both firmware ZIPs and the Studio payload use the same patch. Software tests covered installer preparation, stock recovery, menus, persistence, level handling and TX regression. Windows launch, USB writes, on-air behavior and physical speaker performance still need field testing.
+
+Use **K5HDM-OpenD74-v1.00-full.zip** for current firmware source and the **Studio ZIP** for its source. GitHub's automatic source downloads follow the original tag and may contain older packages.
 
 [SHA-256 checksums](SHA256SUMS.txt) · [Previous v0.46 release](https://github.com/K5HDM/OpenD74/releases/tag/v0.46)
 
