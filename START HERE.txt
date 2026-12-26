@@ -1,19 +1,11 @@
-K5HDM  |  OpenD74 v1.00  |  Kenwood TH-D74A  |  26 December 2026
+K5HDM  |  OpenD74 v1.02  |  TH-D74A  |  26 December 2026
 
-IDENTIFY THIS UPDATE
+PF2 MENU UPDATE
 
-This refresh includes the v0.52 changes. Menu 991 shows v1.00 on both
-the old and new public builds. On the new build, Menu 686 opens P25
-Soft ID and the P25 Leveler offers Enhanced and Strong. In Studio,
-look for P25 Enhanced on the firmware panel. Download fresh files from
-https://github.com/K5HDM/OpenD74/releases/tag/v1.00
-Verify SHA256SUMS.txt before installing. Avoid mixing builds.
-
-P25 RX LEVELER
-
-Start with Enhanced. This is a receive-only change. Your current P25
-Off setting stays Off and the old On setting is called Standard. Global
-and other mode settings keep their existing On / Off controls.
+Experimental firmware for the TH-D74A on the Kenwood V1.11 base. Use Studio
+OR the command line. Both contain the same v1.02 patch. Start with
+OpenD74-v1.02-Guide.html for an illustrated, searchable menu guide.
+Older guides remain for reference. The v1.01 DSP image is unchanged.
 
 BEFORE YOU START
 
@@ -27,18 +19,18 @@ BEFORE YOU START
 
 WINDOWS x64 WITH OPEND74-STUDIO
 
-1. Download OpenD74-Studio-v1.00-x64.exe. This unsigned portable Windows
+1. Download OpenD74-Studio-v1.02-x64.exe. This unsigned portable Windows
    application includes Python and the firmware patch. No separate
    firmware ZIP is required. Supply your original Kenwood TH-D74 V1.11
    updater ZIP or EXE. Kenwood images are not distributed here.
 2. Use a TH-D74A on the Kenwood V1.11 base. Set Menu 980 to COM + AF/IF
    Output. With the radio powered on normally, connect by USB data cable.
-3. Open Firmware, select Prepare v1.00 and choose the Kenwood updater.
-   Check both image templates and the radio model. Start installation.
+3. Open Firmware, select Prepare v1.02 and choose the Kenwood updater.
+   Check the backup box, type TH-D74 and select Start installation.
 4. Follow both stages. When asked to enter programming mode, switch off,
    hold PTT + 1 and power on. Release the keys once programming mode
    appears. Never interrupt a write. Restart normally when prompted.
-5. Confirm Menu 991 and Menu 686. Check Menu 654 Off, TX CLR, the memory,
+5. Confirm v1.02 in Menu 991. Check Menu 654 Off, TX CLR, the memory,
    offset and ID. Keep test keys off amateur channels and hotspots.
    Use only frequencies and modes authorized for your station.
 
@@ -51,7 +43,7 @@ COMMAND LINE ON WINDOWS
 
        py install.py --check
 
-   Stop if the version is not v1.00 or the check fails. Wait for the
+   Stop if the version is not v1.02 or the check fails. Wait for the
    message "The firmware is ready."
 3. Power on the D74 normally and connect a USB data cable. Run
 
@@ -60,66 +52,88 @@ COMMAND LINE ON WINDOWS
    Read the confirmation prompt. Follow BOTH programming stages in
    order, including any requested power cycles. Keep USB and power
    stable during each write. Use both images from the same package.
-4. After a normal reboot verify v1.00 in Menu 991, Menu 654 Off and
+4. After a normal reboot verify v1.02 in Menu 991, Menu 654 Off and
    TX CLR. Check your channel and radio settings. Leave encryption
    off on amateur channels and hotspots.
 
 
-SET UP THE P25 LEVELER
+FIND A MENU
 
-1. In single-band view, hold #/PF2, then release. Press Right, 5 (RX DSP)
-   and 1 (P25). Check that the header says P25 before editing.
-2. Press Down three times to highlight Leveler. ENT or Right cycles
-   through the choices. Star goes backward. 0 sets Off.
-3. Set Enhanced. Press Left to return. Check card status in Menu 677.
-   Firmware does not force a new setting during installation.
-4. To remove all custom P25 DSP options and follow Global again, press
-   6 while on the P25 DSP page. This also affects your tone and loss
-   choices. Select Standard to keep those choices with the old leveler.
+In single-band view hold #/PF2 and release. On a menu, tap # briefly
+to advance a page. Use Up and Down for rows, ENT to open an item and
+Left to return. A number in a badge is a shortcut on the current page.
+Use the footer on editors and directories, which have their own keys.
 
-  Off        No automatic voice leveling.
-  Standard   Original Leveler On. About +/-6 dB.
-  Enhanced   Up to +/-9 dB. Recommended for everyday listening.
-  Strong     Up to +/-12 dB. Try when quiet voices still get lost.
+Radio     1  Directory, Recent 20, signal diagnostics, channel info
+Calls     2  Recording, receive tools, last WAV and favorite callers
+Channels  3  Favorite channels, add/remove, scan and channel search
+Digital   4  Auto RX, NAC finder, activity and alternate directory
+Display   5  Layout, appearance, field colors and mode keys
 
-P25 LEVEL CHECK
+Right from any Radio page opens Tools. Tap # to browse the six pages.
 
-Turn the knob down before testing. Try the same talkgroup and leave
-the volume knob and P25 gain unchanged for the first comparison.
-Use alternating quiet and loud talkers. Listen for quiet syllables,
-the first word after a pause, sharp S sounds and background noise.
-Try Standard and Enhanced first. Strong can bring up room noise along
-with a quiet voice. There is no hard mute between syllables.
+Audio     1  Recording, 6 Receive tools, 5 RX DSP, 4 P25 memory audio
+Hotspots  2  Hotspot banks, code history, swap pair and Swap talkgroup
+Manage    3  Dashboard, profiles, local names and YSF room cache
+Channels  4  Recent channels, scan names, favorite zones and search
+Setup     5  Find YSF room, recording, P25 channel TG, startup profile
+Personal  6  Home channel, mode keys, memory display and startup profile
 
-For a clear, full voice try Natural under P25 Tone with Enhanced.
-Comms is an alternative if you prefer a narrower, more midrange sound.
-Leave smoothing on if it has been helping with crackle. These tone and
-smoothing choices are separate and are not changed by the upgrade.
+Shortcuts on Tools 4/6 and 5/6 keep their existing page assignments.
+To set Home, select the Home channel row on Personal and press *.
+Here 0 clears the assignment and ENT recalls it. Use ENT to perform a
+talkgroup swap on Hotspots. Right alone does neither action.
 
-The leveler works on decoded P25 voice in fixed and Auto RX. P25
-replay decodes the saved frames again through the selected profile.
-Its separate playback volume and the live speaker controls work as
-before. The leveler is independent of manual gain. The meter at
-PF2 > Right > 6 > 9 > 1 shows digital peaks, not perceived loudness.
-The DSP applied message there refers to the speaker gain controls.
+RECORD NEW CALLS
 
-The full ZIP Screens folder includes four new v52 LCD examples using simulated
-inputs. BUILD.md summarizes software measurements. This experimental
-firmware has not been flashed to a physical radio here. It has not been
-matched acoustically to an APX or tested on a physical speaker.
+1. Use a writable microSD and single-band DV, fixed P25, Auto RX off.
+2. Hold and release #/PF2. Press Right then ENT for P25 recording.
+   Two other ways to reach it are # then ENT from Radio and 5 from
+   Recent 20. The old route via Tools page 5 then 6 still works.
+3. Press 2 once to set P25 clips On. Both switches should show On.
+   Alternatively highlight P25 clips with Down and press ENT.
+   Exit and check Menu 677. Wait for new calls to finish saving.
 
-OTHER RECEIVE TOOLS
+PLAY A CALL
 
-Hold #/PF2, release, then press Right and 6. Here 6 changes replay level,
-7 changes global volume and 8 changes P25 gain. Try 65% on replay first.
-9 then 1 opens the live meter. The readings describe digital samples.
-Use 9 then 4 for P25 gain on the current memory. Select a memory first.
+1. Hold #/PF2, release, then Down and ENT for Recent 20.
+2. Use Up or Down to highlight a row marked P25 >. Press 4 to play.
+   Press 4 while it plays to stop, or again after it ends to repeat.
+   ENT opens call details, where 4 also works. Press 0 for All or
+   reopen the list to refresh after a new call.
+3. Playback is local. It does not change the tuned frequency or key
+   the radio. Live traffic and PTT take priority. Leave TG lock on
+   All if you plan to play calls from other talkgroups.
+4. The original instant replay remains in Receive tools. From Home,
+   hold and release #/PF2, then Right and 6. Key 1 plays the RAM clip.
+   Tap # for Levels with keys 5 smoothing, 6 replay volume, 7 RX
+   volume and 8 P25 gain. Tap # again for More, or use key 9 from
+   either of the first two pages. Use Left to go back.
 
-Menu 686 edits up to eight characters of P25 Soft ID. Clear the text to
-follow MY. Menu 651 turns Soft ID on and off. Back up UI51A/B and older
-files under KENWOOD/TH-D74/DMR. Check Menu 677 after saving. These card
-settings are separate from a Kenwood memory backup. An older release
-may ignore newer settings. Keep the older files when upgrading.
+COVERAGE AND PRIVACY
+
+Recent 20 is shared by all logged modes. It can hold up to 20 playable
+entries, with the final 40 seconds of each eligible call. Calls without
+a clip still occupy history rows. Clear, identified P25 groups only.
+Auto RX, private, encrypted, uncertain and unrecognized calls are
+excluded. A brief call, rapid handoff, interrupted call, full card or
+busy recorder can leave a row without a clip.
+
+The card holds unencrypted voice and identifiers. Record only with
+permission. Clip saving defaults to Off and is separate from the log.
+The rotated files RP01.BIN through RP20.BIN are in KENWOOD/TH-D74/DMR.
+They contain encoded voice, not WAV audio. Total file payload and
+headers are at most 480,800 bytes, plus card filesystem allocation.
+Studio excludes those voice files from backups. A manual card copy
+includes them. Keep the matching UI51A/B pair with any private copy.
+
+Press 2 again on P25 recording to stop saving clips and keep the log.
+To clear the history and disable clips, press 1 while history is on,
+then ENT to confirm. Left cancels.
+Neither switch deletes files. To remove the voice files, wait for saves,
+power off, then delete only RP01.BIN through RP20.BIN in a card reader.
+Leave all other files alone. Restore your original v1.00 UI51 files
+if you roll back to v1.00 to avoid misreading the new duration and slot fields.
 
 RECOVERY
 

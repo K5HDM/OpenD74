@@ -1,5 +1,21 @@
 # Changelog
 
+## K5HDM OpenD74 v1.02 · 26 December 2026
+
+* Regrouped PF2 into Radio, Calls, Channels, Digital and Display. Added named Tools pages with selectable RX DSP, Receive tools and recording controls. Retained the three assigned soft keys and the number shortcuts for the matching menus. Home assignment now lives under Personal.
+* Made the recording switch accessible from Recent 20 with 5, from Calls with ENT and from Tools with ENT. Show recording status on the menu. Clearing saved history now asks for confirmation. Audio files stay on the card.
+* Split Receive tools into Receive, Levels and More. Tap # for the next page. Select levels with the arrows and ENT or use keys 5 through 8. Added # paging on Appearance and Field colors.
+* Fixed Back from RX DSP, Receive tools, the hotspot dashboard, search results and the YSF room cache opened from Tools. Home recall and Swap talkgroup require ENT on those Tools rows.
+* Updated Menu 991, portable Studio, the local installer, matching radio helpers, illustrated guide and emulator coverage. The DSP image is byte-identical to v1.01.
+
+## K5HDM OpenD74 v1.01 · 26 December 2026 · private test
+
+* Added opt-in microSD replay for identified clear group calls in fixed P25. Press 2 on Save Last Heard and 4 on a marked Recent 20 row or its details.
+* Preserved instant replay and the v1.00 audio settings and signal processing. Incoming audio and PTT can interrupt local playback.
+* Added file identity and CRC checks, rotating storage, readback validation and a fresh check on card changes. Studio leaves voice files out of backups.
+* Recovered 7,168 bytes in the ARM program area by shrinking the reserved USB upload workspace. The existing upload packet size is unchanged.
+* Updated the installer, Menu 991 and three radio helpers. Use the matching v1.01 Studio or scripts. Preserve older settings and both stages of the previous installer for rollback.
+
 ## K5HDM OpenD74 v1.00 · 26 December 2026
 
 This refresh brings the v0.52 firmware to the public v1.00 release. The earlier v1.00 used v0.47. Both show v1.00 in Menu 991. Look for **Menu 686** and **Enhanced** on the P25 Leveler line to confirm this update.
@@ -13,19 +29,61 @@ This refresh brings the v0.52 firmware to the public v1.00 release. The earlier 
 
 Back up the entire microSD card and your radio before updating. Reinstallation creates a new pairing. Keep the original V1.11 updater locally. See [START HERE](START%20HERE.txt) for installation and recovery.
 
-## First v1.00 release, based on v0.47 (24 December 2026)
+## Development history
 
-- Promote the v0.47 build to v1.00. Update Menu 991, firmware header, installer, USB checks, release detection and documentation. Preserve the Kenwood V1.11 PC compatibility response and UI47 card format.
-- OpenD74-Studio for Windows x64 includes a guided installer, a live LCD viewer, layout and startup controls, bulk zone edits, D74/D75 memory comparison, channel CSV import and optional release alerts.
-- Back up your card and radio before installing. Set Menu 654 to Off. Reinstallation renews pairing, so re-enroll any saved test keys. The release remains experimental.
+The entries below describe their original builds. Use the current release instructions above.
 
-### Firmware features since v0.46
+## K5HDM v0.52 · private test · 26 December 2026
+
+See [START HERE](START%20HERE.txt) for the complete update and rollback procedure and [BUILD.md](BUILD.md) for measured results and test limits.
+
+- From single-band home, hold **#/PF2**, release and press **Right → 5 → 1**. Press **Down** three times for **Leveler**. Use **ENT** or **Right** to advance and the star key to step back.
+- **Off** and **Standard** preserve v0.51 Off and On. **Enhanced** gives up to ±9 dB of correction and **Strong** up to ±12 dB. Start with Enhanced, keeping the physical volume low. [Preview the menu](Screens/v52_enhanced.png).
+- The new P25 profiles respond faster to loud voices, gradually raise quiet speech and return toward unity during pauses. They preserve the existing tone, optional smoothing, fade and peak protection.
+- This setting is shared by P25 memories and VFO on both bands. Per-memory P25 speaker gain remains separate. Manual speaker controls, other digital mode profiles, FM and TX audio are unchanged.
+- Existing settings files remain the same size. A prior On selection appears as Standard. Check Menu 677 after saving. Key 6 on the P25 DSP page restores the whole P25 profile to Global.
+
+## K5HDM v0.51 · private test · 26 December 2026
+
+Use [START HERE](START%20HERE.txt) for installation, rollback and the full shortcut guide. [Screens](Screens/) contains emulated LCD examples. The fixed-P25 speaker issue is still under investigation.
+
+- Hold **#/PF2**, release it and press **Right → 6 → 9 → 1** for the live P25 meter. The footer distinguishes accepted settings from levels that reached live samples. Use **7** for global volume and **8** for P25 gain. **6** on Receive tools controls replay only.
+- Replay now keeps up to 40 seconds. Receive tools also adds a four-bank overview, last local P25 TX summary, comparison of two call-quality snapshots, signal history and P25 gain per memory. Recent 20 can filter by channel, talkgroup and favorite caller.
+- **Menu 686** sets up to eight characters of P25 Soft ID text. Clear the field to follow MY. Menu 651 still switches it on and off.
+- Receive and transmit audio processing retain v0.50 behavior at the same settings. Radio testing is pending.
+
+## K5HDM v0.50 · private test · 26 December 2026
+
+Hold **#/PF2**, release it, press **Right**, then **6** for Receive tools. Press **8** to cycle live P25 gain through **+3 dB → +6 dB → 0 dB → +3 dB**. Start with the volume down. The header shows the current value.
+
+- One radio-wide setting covers both bands, fixed P25 and Auto RX. The first run defaults to +3 dB, and 0 dB restores the previous level.
+- Key 7 still controls global volume. Key 6 inside Receive tools controls replay. The extra gain is independent of both.
+- During a call, changes ramp in gradually. A soft knee limits added gain on strong peaks.
+- The existing UI46 and UI47 card files store the selection without changing file sizes. The v0.49 mode icon and Auto RX changes carry over.
+
+![Emulated Receive tools screen at +3 dB](P25-RX-v050.png)
+
+## K5HDM v0.49 · private test · 2026-12-26
+
+- Auto RX temporarily suspends DMR, YSF, NXDN and D-STAR decoding on the band with confirmed P25 voice. The other band keeps its own receiver selection. The change leaves the selected mode and manual reply workflow intact.
+- Filter the native 24 × 12 pixel mode icon on the active custom single-band home in Auto and fixed P25, including the case where the D-STAR popup counter remains set. Native screens regain control when the custom panel closes.
+- Preserve v0.48 speaker levels, replay processing, smoothing, EQ, codec settings, TX timing and audio. No hotspot changes.
+- Bench build only. Real-time DSP load, crackling, the physical LCD and USB installation still need hardware checks.
+
+## K5HDM v0.48 · private test · 2026-12-25
+
+- Filter the active band's native 24 by 12 pixel mode icon while the custom P25 home screen owns the display.
+- For clear P25 group calls, sample the speaker reference during the first 20 ms after each voice frame and average eligible blocks over roughly 128 ms. Account for the selected live gain and raise the saved reference ceiling from 16 to 64. Explicitly use the P25 speaker scale on replay.
+- Keep 65%, 100%, 125% and 150% and the UI47 card format. Start the first test at 65%. The selected level can carry over.
+- Retain live voice processing, FM auto-detection, microphone gains, codecs and all other modes. The live crackling still needs a level-matched comparison on hardware.
+
+## K5HDM v0.47 (2026-12-24)
 
 - Menu 671 adds Harris Light and Harris Dark for single-band operation. Retain the four original themes, per-memory overrides and day/night schedule.
 - Tools page 4 adds 12 recent memories, four named scan lists, favorite zones and keypad memory search.
 - Tools page 5 adds offline YSF room search, optional Last Heard history, 32 per-memory P25 group overrides and zone or hotspot startup recall.
 - UI47 uses an alternating card pair, retains previous formats and stores no voice samples. History starts off.
-- Support checked RGB565 display capture for OpenD74-Studio. Preserve the older snapshot commands.
+- Support checked RGB565 display capture for Studio 0.2.0. Preserve the older snapshot commands.
 - Keep the installed DSP byte-identical to v0.46. No RX or TX audio changes. Main ARM space remaining is 4,128 bytes, with a separate 384 bytes in CAT.
 
 ## K5HDM v0.46 (2026-12-24)

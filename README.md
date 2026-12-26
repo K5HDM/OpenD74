@@ -1,79 +1,72 @@
-# K5HDM OpenD74 v1.00
+# K5HDM OpenD74 v1.02
 
-Custom firmware for the **Kenwood TH-D74A** and **OpenD74-Studio**, a portable Windows x64 application for installing firmware, programming memories and managing the microSD card.
+Custom firmware for the **Kenwood TH-D74A** and **OpenD74-Studio** for Windows x64. This release reorganizes the PF2 menus and adds optional microSD replay to Recent 20 for users upgrading from v1.00.
 
-**[Download OpenD74-Studio for Windows](https://github.com/K5HDM/OpenD74/releases/download/v1.00/OpenD74-Studio-v1.00-x64.exe)** · [Illustrated installation guide (PDF)](https://github.com/K5HDM/OpenD74/releases/download/v1.00/K5HDM-OpenD74-v1.00-Screens-and-Setup.pdf) · [All v1.00 downloads](https://github.com/K5HDM/OpenD74/releases/tag/v1.00)
+**[Download OpenD74-Studio for Windows x64](https://github.com/K5HDM/OpenD74/releases/download/v1.02/OpenD74-Studio-v1.02-x64.exe)** · [Illustrated setup and recovery guide (PDF)](https://github.com/K5HDM/OpenD74/releases/download/v1.02/K5HDM-OpenD74-v1.02-Screens-and-Setup.pdf) · [All v1.02 downloads](https://github.com/K5HDM/OpenD74/releases/tag/v1.02)
 
-**Updated 26 December 2026** · Both public builds say v1.00 in Menu 991. The updated radio has **Menu 686** and **P25 Leveler → Enhanced**. If those are missing, download the refreshed installer even if Studio reports v1.00. Check for **P25 Enhanced** in its Firmware panel.
+The portable EXE includes Python, the installer and the v1.02 patch. Supply your own [Kenwood TH-D74 V1.11 updater](https://www.kenwood.com/i/products/info/amateur/thd74_update_e.html). Keep the original ZIP or EXE closed while Studio uses it.
+
+| Calls | Receive levels | Recent 20 |
+| :---: | :---: | :---: |
+| ![Calls with P25 recording enabled](PF2-Calls.png) | ![Adjustable receive levels](PF2-Levels.png) | ![Recent 20 with a recorded call](PF2-Replay.png) |
+
+These screens come from the firmware renderer with simulated calls. [Download the searchable PF2 guide with all 18 screens](https://github.com/K5HDM/OpenD74/releases/download/v1.02/OpenD74-v1.02-Guide.html) and open it locally.
+
+## Find a menu
+
+From single-band Home, hold and release **#/PF2**. Tap **#** to turn the page. Use **Up/Down** to select a row, **ENT** to open it and **Left** to return. Boxed numbers are keypad shortcuts. **Right** opens Tools from any Radio page. The three programmable soft keys keep their assignments.
+
+| From the first PF2 page | Press |
+| --- | --- |
+| Recording settings | **Right → ENT** |
+| Recent 20 | **Down → ENT**. Select a row marked **P25 >** and press **4** to play or stop. Press **5** for recording settings. |
+| Replay the latest eligible P25 call from RAM | **Right → 6 → 1** |
+| Receive levels | **Right → 6 → #**. Use **5** for smoothing, **6** for replay volume, **7** for RX volume and **8** for P25 gain. |
+| P25 Leveler | **Right → 5 → 1 → Down × 3**. Use **ENT** to change the setting. |
+| Live P25 level meter | **Right → 6 → 9 → 1** |
+| Channel favorites and scan lists | Tap **#** twice |
+| Display layouts, appearance and field colors | Tap **#** four times |
+
+### Save and replay calls
+
+With a writable microSD card, use single-band DV, fixed P25 and Auto RX off. In **P25 recording**, press **2** if clips are Off. Check that both switches show On, then check Menu 677. New eligible calls appear in Recent 20 after saving. Live RX and PTT take priority.
+
+The list is shared across modes. It holds up to 20 entries, each with up to the last 40 seconds of an eligible clear, identified P25 group call. Other calls can occupy rows without clips. Saving is off by default. Record only with permission. The card stores unencrypted audio and IDs. Clearing history asks for confirmation and leaves files on the card. See [START HERE](START%20HERE.txt) for removal and rollback instructions.
+
+## Installation
+
+**Experimental firmware and unsigned Windows software.** A failed update may erase settings or leave the radio unusable. Read the [illustrated guide](https://github.com/K5HDM/OpenD74/releases/download/v1.02/K5HDM-OpenD74-v1.02-Screens-and-Setup.pdf) first. Try **Open sample** in Studio to explore the editor offline.
+
+1. Back up the radio and the entire microSD card with the previous version. Keep your previous installer for rollback. Set Menu 654 to Off if available. Each installation creates a new pairing for saved test keys.
+2. Fully charge the battery, close other COM software and connect the normally powered TH-D74A by direct USB. Set Menu 980 to **COM + AF/IF Output**.
+3. In Studio, choose **Firmware → Prepare v1.02**, select the original Kenwood updater and check the target before starting installation. The stock recovery option restores Kenwood V1.11.
+4. Follow both programming stages. When prompted, switch off, hold **PTT + 1** and power on. Release when programming mode appears. Keep USB and power connected during writes.
+5. After both stages, restart normally. Confirm **Menu 991 → v1.02**, Menu 654 Off and TX CLR. Check your channel, shift and ID before use. Start with the volume down.
+
+Use authorized frequencies, power levels and modes. The expanded transmit profile from prior builds remains present. Leave encryption off on amateur channels and hotspots. Keep backups private.
+
+## Downloads and source
+
+| Package | Contents |
+| --- | --- |
+| [Studio EXE](https://github.com/K5HDM/OpenD74/releases/download/v1.02/OpenD74-Studio-v1.02-x64.exe) | Portable installer and programming software for Windows x64 |
+| [Studio ZIP](https://github.com/K5HDM/OpenD74/releases/download/v1.02/OpenD74-Studio-v1.02-x64.zip) | Same EXE, Studio source, tests, licenses and build instructions |
+| [Full firmware ZIP](https://github.com/K5HDM/OpenD74/releases/download/v1.02/K5HDM-OpenD74-v1.02-full.zip) | Firmware source, patch, command-line installer, editor, directories and verification logs |
+| [Compact firmware ZIP](https://github.com/K5HDM/OpenD74/releases/download/v1.02/K5HDM-OpenD74-v1.02.zip) | Command-line installer, patch and utilities |
+| [SHA-256 checksums](https://github.com/K5HDM/OpenD74/releases/download/v1.02/SHA256SUMS.txt) | File hashes for all six downloads |
+
+Studio includes LCD mirroring, memory editing, CSV import, card settings, selective TH-D74/TH-D75 memory import and optional GitHub release checks. TH-D75 support is for importing memories only. Use matching v1.02 firmware for live programming.
 
 | Harris Light | Harris Dark |
 | :---: | :---: |
-| ![P25 receive in Harris Light](Harris-Light.png) | ![P25 receive in Harris Dark](Harris-Dark.png) |
+| ![Harris Light](Harris-Light.png) | ![Harris Dark](Harris-Dark.png) |
 
-The firmware renderer shows a simulated P25 call. **Menu 671** adds Harris Light and Harris Dark alongside Amber, Green, Blue and APX White. The optional day and night schedule changes a Harris layout at 07:00 and 19:00.
+**Menu 671** includes Harris Light and Dark, Amber, Green, Blue and APX White. **Menu 686** edits P25 Soft ID text. Enable it in **Menu 651**.
 
-## Choose a download
+## Verification and credits
 
-| What you want | Download |
-| --- | --- |
-| Install and program from Windows x64 | [OpenD74-Studio EXE](https://github.com/K5HDM/OpenD74/releases/download/v1.00/OpenD74-Studio-v1.00-x64.exe) with the v1.00 patch and Python runtime |
-| The same EXE plus Studio source, tests and build instructions | [OpenD74-Studio ZIP](https://github.com/K5HDM/OpenD74/releases/download/v1.00/OpenD74-Studio-v1.00-x64.zip) |
-| Firmware source, command-line installer, editor, directories and verification logs | [K5HDM OpenD74 full ZIP](https://github.com/K5HDM/OpenD74/releases/download/v1.00/K5HDM-OpenD74-v1.00-full.zip) |
-| Just the command-line installer, patch and utilities | [Compact firmware ZIP](https://github.com/K5HDM/OpenD74/releases/download/v1.00/K5HDM-OpenD74-v1.00.zip) |
-| Operating instructions | [Offline HTML handbook](https://github.com/K5HDM/OpenD74/releases/download/v1.00/K5HDM-OpenD74-v1.00-Guide.html) · [Setup and recovery](START%20HERE.txt) · [Changelog](CHANGELOG.md) |
+A clean rebuild reproduced the firmware patch. The DSP image is identical to v1.01. Offline tests covered installer preparation, stock recovery, the compiled menu renderer and replay with simulated card data. Windows launch, physical USB writes, real card performance and on-air operation still need hardware testing.
 
-## Install on a TH-D74A
+[Changelog](CHANGELOG.md) · [Earlier v1.00 release](https://github.com/K5HDM/OpenD74/releases/tag/v1.00)
 
-**This is experimental firmware and an unsigned Windows beta.** Flashing can erase settings or leave a radio unusable. Read the [illustrated guide](https://github.com/K5HDM/OpenD74/releases/download/v1.00/K5HDM-OpenD74-v1.00-Screens-and-Setup.pdf) first. You can use **Open sample** in Studio to explore the editor without connecting a radio.
-
-1. Keep a copy of the [original Kenwood V1.11 updater](https://www.kenwood.com/i/products/info/amateur/thd74_update_e.html). Studio accepts the original ZIP or `TH-D74_V111_e.exe`. Kenwood firmware is not bundled.
-2. Back up the radio and card. Set Menu 654 to Off if available. Each installation creates a new pairing for saved test keys. Keep your previous release for recovery.
-3. Charge the battery, close other COM software and connect the normally powered D74 by direct USB. Use **COM + AF/IF Output** in Menu 980.
-4. Run OpenD74-Studio. Choose **Firmware → Prepare v1.00** and select the Kenwood file. Check the target and both templates before clicking **Start installation**. The stock option restores Kenwood V1.11.
-5. At each of the two programming prompts, switch off, hold **PTT + 1**, then switch on. Release the keys when Firmware Programming Mode appears. Never interrupt an active write. After both stages, restart normally when prompted.
-6. Check **Menu 991 → v1.00** and **Menu 686 → Soft ID**. Verify your channel, shift, ID and clear transmit setting before use. Keep the volume low for the first check.
-
-Use only frequencies, power levels and modes authorized for your station. The expanded transmit profile from earlier K5HDM builds remains present. Leave encryption off on amateur channels and hotspots. The bench key tools are experimental. Keep backups private.
-
-## P25 receive tools
-
-Start with the volume down. From the single-band home screen, hold **#/PF2** and release it.
-
-| To change | Press |
-| --- | --- |
-| P25 Leveler | **Right → 5 → 1 → Down × 3 → ENT**. Choose **Enhanced** to start. |
-| Replay level, global volume or live P25 gain | **Right → 6** then **6**, **7** or **8**, respectively |
-| Live P25 level meter | **Right → 6 → 9 → 1** |
-| P25 speaker gain on a memory | **Right → 6 → 9 → 4** |
-| P25 Soft ID text | **Menu 686**. Leave it blank to follow MY. **Menu 651** enables it. |
-
-Off and Standard keep the previous Off and On choices. Enhanced allows up to ±9 dB of gain correction and Strong up to ±12 dB. Strong may bring up background noise. The leveler only affects received P25 speech, including replay. Use Menu 677 to check saving. Keep a backup of the new UI51 files and the previous settings.
-
-This update also extends eligible clear P25 replay to 40 seconds, adds call and signal comparisons, filters Recent 20, reduces competing Auto RX work during P25 and addresses the stray FM icon on the single-band display.
-
-| Enhanced leveler | Live P25 meter |
-| :---: | :---: |
-| ![Emulated P25 leveler](P25-Leveler.png) | ![Emulated P25 meter](P25-Meter.png) |
-
-## Display and navigation
-
-From a single-band memory, hold and release **#/PF2**, then press **Right** for Tools. Tap **#** three times for page 4 or four times for page 5.
-
-| Tools 4 | Tools 5 |
-| --- | --- |
-| **1** Recall recent channels | **5** Search YSF rooms by name |
-| **2** Name four scan lists | **6** Save up to 20 Last Heard summaries without audio |
-| **3** Recall favorite zones | **7** Set P25 talkgroups by memory |
-| **4** Search channel names | **8** Choose a startup zone or hotspot |
-
-OpenD74-Studio adds a guided installer, LCD mirroring, card display and startup preferences, zone and bulk edits, channel CSV import, selective TH-D74/TH-D75 memory import and optional GitHub release alerts. The TH-D75 is a file source only. Live programming targets the D74 running K5HDM v1.00.
-
-## Verification and source
-
-Two clean builds produced identical patches and templates. The DSP matches v0.52 byte for byte. Both firmware ZIPs and the Studio payload use the same patch. Software tests covered installer preparation, stock recovery, menus, persistence, level handling and TX regression. Windows launch, USB writes, on-air behavior and physical speaker performance still need field testing.
-
-Use **K5HDM-OpenD74-v1.00-full.zip** for current firmware source and the **Studio ZIP** for its source. GitHub's automatic source downloads follow the original tag and may contain older packages.
-
-[SHA-256 checksums](SHA256SUMS.txt) · [Previous v0.46 release](https://github.com/K5HDM/OpenD74/releases/tag/v0.46)
-
-This independent K5HDM build is based on [OpenD74 by cspencer49519 and contributors](https://github.com/cspencer49519/OpenD74). The full firmware archive includes the original source, acknowledgments and licenses. OpenD74 is distributed under [GPL v2 or later](LICENSE). The Studio ZIP contains its GPL v3 source, build instructions and third-party notices in `Source/app/NOTICES.txt`.
+This independent K5HDM build is based on [OpenD74 by cspencer49519 and contributors](https://github.com/cspencer49519/OpenD74). The full firmware archive includes the original source, acknowledgments and licenses. OpenD74 is distributed under [GPL v2 or later](LICENSE). The Studio ZIP includes its GPL v3 source and third-party notices in `Source/app/NOTICES.txt`.
