@@ -1,11 +1,11 @@
-K5HDM  |  OpenD74 v1.02  |  TH-D74A  |  26 December 2026
+K5HDM  |  OpenD74 v1.03  |  TH-D74A  |  27 December 2026
 
-PF2 MENU UPDATE
+VOICE GUIDANCE ON FIXED DIGITAL CHANNELS
 
-Experimental firmware for the TH-D74A on the Kenwood V1.11 base. Use Studio
-OR the command line. Both contain the same v1.02 patch. Start with
-OpenD74-v1.02-Guide.html for an illustrated, searchable menu guide.
-Older guides remain for reference. The v1.01 DSP image is unchanged.
+OpenD74-Studio v1.03 and the standalone installer use the same patch
+for the Kenwood V1.11 base. Choose either installation method. If
+Menu 991 already shows OpenD74 v1.03, skip installation and open
+Studio v1.03 directly. Physical radio testing is still needed.
 
 BEFORE YOU START
 
@@ -17,24 +17,19 @@ BEFORE YOU START
 3. Fully charge the battery. Close MCP-D74, Studio and other programs
    using the radio. Firmware writes can erase settings or disable a radio.
 
-WINDOWS x64 WITH OPEND74-STUDIO
+WINDOWS WITH OPEND74-STUDIO v1.03
 
-1. Download OpenD74-Studio-v1.02-x64.exe. This unsigned portable Windows
-   application includes Python and the firmware patch. No separate
-   firmware ZIP is required. Supply your original Kenwood TH-D74 V1.11
-   updater ZIP or EXE. Kenwood images are not distributed here.
-2. Use a TH-D74A on the Kenwood V1.11 base. Set Menu 980 to COM + AF/IF
-   Output. With the radio powered on normally, connect by USB data cable.
-3. Open Firmware, select Prepare v1.02 and choose the Kenwood updater.
-   Check the backup box, type TH-D74 and select Start installation.
-4. Follow both stages. When asked to enter programming mode, switch off,
-   hold PTT + 1 and power on. Release the keys once programming mode
-   appears. Never interrupt a write. Restart normally when prompted.
-5. Confirm v1.02 in Menu 991. Check Menu 654 Off, TX CLR, the memory,
-   offset and ID. Keep test keys off amateur channels and hotspots.
-   Use only frequencies and modes authorized for your station.
+1. Run OpenD74-Studio-v1.03-x64.exe. The portable application is unsigned.
+   In Firmware, select Prepare v1.03. Choose your original Kenwood V1.11
+   updater EXE or its ZIP. Wait for both local image checks to pass.
+2. Set Menu 980 to COM + AF/IF Output. With the D74 on normally, connect
+   one radio with a USB data cable. Close other radio software.
+3. Check the backup box, type TH-D74, then choose Start installation.
+   Follow the prompts for both stages. Never interrupt a write.
+4. Restart normally, confirm Menu 991 shows v1.03 and verify TX CLR.
+   Check the memories and settings. Re-enroll any saved test keys.
 
-COMMAND LINE ON WINDOWS
+STANDALONE COMMAND LINE ON WINDOWS
 
 1. Extract this ZIP into a new folder. Put the original Kenwood updater
    TH-D74_V111_e.exe next to install.py. The updater stays on your PC.
@@ -43,19 +38,33 @@ COMMAND LINE ON WINDOWS
 
        py install.py --check
 
-   Stop if the version is not v1.02 or the check fails. Wait for the
+   Stop if the version is not v1.03 or the check fails. Wait for the
    message "The firmware is ready."
-3. Power on the D74 normally and connect a USB data cable. Run
+3. Set Menu 980 to COM + AF/IF Output. Power on the D74 normally,
+   connect a USB data cable and run
 
        py install.py
 
    Read the confirmation prompt. Follow BOTH programming stages in
    order, including any requested power cycles. Keep USB and power
    stable during each write. Use both images from the same package.
-4. After a normal reboot verify v1.02 in Menu 991, Menu 654 Off and
+4. After a normal reboot verify v1.03 in Menu 991, Menu 654 Off and
    TX CLR. Check your channel and radio settings. Leave encryption
    off on amateur channels and hotspots.
 
+
+CHECK VOICE GUIDANCE
+
+1. Leave Menu 916 on Manual. Use single-band mode and turn OpenD74
+   Auto RX off on a P25 memory with no call in progress.
+2. Tap Power briefly. Listen for the full Kenwood announcement, then
+   silence. Repeat on fixed YSF and NXDN. The stock wording is unchanged.
+3. Try a second tap during an announcement and a normal call afterward.
+   Repeat the dual-band check with weather audio on the other band.
+   Check that the weather returns after guidance. Compare FM and D-STAR.
+4. Decoded calls and replay retain priority. If speech is missing on a
+   quiet memory, note the mode, band, LED state and whether the start or
+   the whole prompt was lost. Auto RX is the previous workaround.
 
 FIND A MENU
 
@@ -140,7 +149,7 @@ RECOVERY
 If a write is in progress, keep the cable connected and the power on.
 If the installer has stopped with an error, follow its recovery prompts.
 For rollback, use the saved previous installer for both stages.
-For Kenwood V1.11 select stock recovery in Studio or use the original
+For Kenwood V1.11 use the original
 updater with the following command. Add --check for an offline test.
 
        py install.py --stock

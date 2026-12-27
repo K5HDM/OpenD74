@@ -1,5 +1,12 @@
 # Changelog
 
+## K5HDM OpenD74 v1.03 · 27 December 2026 · experimental
+
+* Let the Kenwood announcement reach the speaker during fixed P25, YSF and NXDN receive when the digital mute would otherwise discard it. Menu 916 and the Power key work as before.
+* Keep decoded calls and replay at their existing priority. Preserve gain, audio profiles, EQ, smoothing, leveler, replay format, modulation and microphone processing.
+* Updated Menu 991, the programming header, the standalone Windows installer and version-specific helper checks. OpenD74-Studio v1.03 bundles the same patch and retains online updates for all six directories.
+* Tested with simulated audio and device services. Physical radio confirmation is pending.
+
 ## K5HDM OpenD74 v1.02 · 26 December 2026
 
 * Regrouped PF2 into Radio, Calls, Channels, Digital and Display. Added named Tools pages with selectable RX DSP, Receive tools and recording controls. Retained the three assigned soft keys and the number shortcuts for the matching menus. Home assignment now lives under Personal.
