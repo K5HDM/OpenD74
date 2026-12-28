@@ -1,11 +1,13 @@
-K5HDM  |  OpenD74 v1.03  |  TH-D74A  |  27 December 2026
+K5HDM  |  OpenD74 v1.05  |  TH-D74A  |  27 December 2026
 
-VOICE GUIDANCE ON FIXED DIGITAL CHANNELS
+EXPERIMENTAL BUILD FOR THE TH-D74A
 
-OpenD74-Studio v1.03 and the standalone installer use the same patch
-for the Kenwood V1.11 base. Choose either installation method. If
-Menu 991 already shows OpenD74 v1.03, skip installation and open
-Studio v1.03 directly. Physical radio testing is still needed.
+The Windows CPS includes the same firmware patch as the standalone ZIP.
+Choose one installation method. Supply your own Kenwood V1.11 updater.
+If Menu 991 already reads v1.05, skip the firmware installation.
+RX and TX audio settings are unchanged. Hardware tests are pending.
+The Windows portable application is unsigned and has been checked by
+extraction and automated tests. It has not been run on Windows here.
 
 BEFORE YOU START
 
@@ -14,19 +16,20 @@ BEFORE YOU START
    microSD card, including KENWOOD/TH-D74/DMR.
    Each installation creates a new pairing. Previously saved test keys
    will need to be enrolled again. This package carries no personal keys.
-3. Fully charge the battery. Close MCP-D74, Studio and other programs
+3. Fully charge the battery. Close MCP-D74, older CPS versions and other programs
    using the radio. Firmware writes can erase settings or disable a radio.
 
-WINDOWS WITH OPEND74-STUDIO v1.03
+WINDOWS WITH OPEND74 CPS v1.05
 
-1. Run OpenD74-Studio-v1.03-x64.exe. The portable application is unsigned.
-   In Firmware, select Prepare v1.03. Choose your original Kenwood V1.11
+1. Run OpenD74-CPS-v1.05-x64.exe. The portable application is unsigned.
+   In Firmware, select Prepare v1.05. Choose your original Kenwood V1.11
    updater EXE or its ZIP. Wait for both local image checks to pass.
 2. Set Menu 980 to COM + AF/IF Output. With the D74 on normally, connect
    one radio with a USB data cable. Close other radio software.
 3. Check the backup box, type TH-D74, then choose Start installation.
-   Follow the prompts for both stages. Never interrupt a write.
-4. Restart normally, confirm Menu 991 shows v1.03 and verify TX CLR.
+   Follow both stages. Only when prompted, hold PTT + 1 while powering
+   on for programming mode. Never interrupt a write.
+4. Restart normally, confirm Menu 991 shows v1.05 and verify TX CLR.
    Check the memories and settings. Re-enroll any saved test keys.
 
 STANDALONE COMMAND LINE ON WINDOWS
@@ -38,7 +41,7 @@ STANDALONE COMMAND LINE ON WINDOWS
 
        py install.py --check
 
-   Stop if the version is not v1.03 or the check fails. Wait for the
+   Stop if the version is not v1.05 or the check fails. Wait for the
    message "The firmware is ready."
 3. Set Menu 980 to COM + AF/IF Output. Power on the D74 normally,
    connect a USB data cable and run
@@ -48,10 +51,81 @@ STANDALONE COMMAND LINE ON WINDOWS
    Read the confirmation prompt. Follow BOTH programming stages in
    order, including any requested power cycles. Keep USB and power
    stable during each write. Use both images from the same package.
-4. After a normal reboot verify v1.03 in Menu 991, Menu 654 Off and
+4. After a normal reboot verify v1.05 in Menu 991, Menu 654 Off and
    TX CLR. Check your channel and radio settings. Leave encryption
    off on amateur channels and hotspots.
 
+
+P25 KEYS IN v1.05
+
+Use an isolated, authorized bench and disposable test keys. Keep Menu
+654 Off on amateur channels and hotspots. This build does not provide
+secure key storage. Treat the PC, radio, card and backups as sensitive.
+
+1. In CPS, open Keyloader and choose Read slot status. Keep PTT released.
+   Use A and B for P25 AES-256 (64 hex digits each). C and D are for
+   legacy DES-OFB (16 hex digits each). Give each slot in a pair a
+   different Key ID. Decimal IDs range from 1 to 65535. Prefix hex IDs
+   with 0x. A Key ID identifies a key and is separate from a talkgroup.
+2. Start with Temporary RX only. Review the chosen slot and confirm.
+   Temporary loads and RAM clears last until restart. Saving a slot
+   replaces its paired card entry and enables it for RX and TX. A
+   saved slot can return after a RAM clear. Forget removes that slot
+   from RAM and the paired card. Recheck status after restarting.
+3. Menu 658 selects RX. Auto matches the algorithm and Key ID together.
+   You can also select a single slot. Menu 657 selects the outgoing
+   slot independently. Menu 654 is the global secure TX switch. Loading
+   a key does not turn it on. Verify TX CLR before leaving the bench.
+4. LOCK C or LOCK D means secure TX cannot use the selected slot.
+   Check status and capability. RX DESd refers to received slot D,
+   even if Menu 657 is set to C. Do not mix firmware versions.
+
+The standalone keyloader prompts for the key without echoing it.
+Close CPS first. Example commands for one slot follow.
+
+       py D74_A12_Key.py status
+       py D74_A12_Key.py rx C
+
+The actions load, save, clear and forget also take a slot letter.
+Do not put keys on a command line. A saved record depends on the
+pairing made during installation. Re-enroll your test keys after
+flashing, including any previously saved A and B keys.
+
+REPLAY A CALL IN v1.05
+
+1. In single-band view, hold #/PF2 and release. Press Down, then ENT.
+2. Recent 20 groups repeat transmissions from one caller on the same
+   channel, band, mode and target. Different NACs and call types stay
+   separate. Restored history and new calls stay separate because the
+   card history has less channel information. The ring still holds 20
+   transmissions in total. The number in parentheses counts all turns.
+3. On a group, ENT lists its individual calls, newest first. Check
+   the time and length. A > marks a recording. A call without > has
+   no clip. Press 4 on a marked call to play or stop. Pressing 4 on
+   a group plays the newest available recording in that group.
+4. ENT on one call opens details. For a numeric ID, press 2 to see
+   the local name, received ID or saved label and any directory match.
+   Left returns to the prior view. Key 5 in Recent opens recording setup.
+5. In Recent, 6 lists recorded calls only. Select a caller and press
+   7 to see their calls across groups in the same mode. Press 8 for
+   P25 conversations, 9 for a reminder, or 0 to refresh the full list.
+
+OTHER RADIO SHORTCUTS
+
+* A P25 QSO needs a return exchange such as A, B, A in a two-minute
+  window on the same route. Recent 20 then 8, or P25 Activity then 2,
+  opens the list. ENT shows the individual turns. This is local history.
+* Hold #/PF2, release, then Right, 6, 9, 2 for All hotspots. Up/Down
+  picks bank A-D. Right changes mode. ENT recalls a valid saved memory.
+  An empty or changed memory needs to be set up again.
+* In a P25 or NXDN group directory, press * to search by name. Enter
+  part of the label and press ENT. Right pages through more matches.
+  Press ENT on a result to select the group.
+* On Favorite callers, press 0 to toggle a silent FAV badge. The badge
+  temporarily uses the signal text field. No alert tone is added.
+* Radio page 5, Mode keys, adds Saved clips, QSOs and All hotspots.
+  CPS has the matching Soft keys by mode editor. Keep the original
+  card backup for rollback. Prior firmware may reject these assignments.
 
 CHECK VOICE GUIDANCE
 
@@ -103,22 +177,6 @@ RECORD NEW CALLS
    Alternatively highlight P25 clips with Down and press ENT.
    Exit and check Menu 677. Wait for new calls to finish saving.
 
-PLAY A CALL
-
-1. Hold #/PF2, release, then Down and ENT for Recent 20.
-2. Use Up or Down to highlight a row marked P25 >. Press 4 to play.
-   Press 4 while it plays to stop, or again after it ends to repeat.
-   ENT opens call details, where 4 also works. Press 0 for All or
-   reopen the list to refresh after a new call.
-3. Playback is local. It does not change the tuned frequency or key
-   the radio. Live traffic and PTT take priority. Leave TG lock on
-   All if you plan to play calls from other talkgroups.
-4. The original instant replay remains in Receive tools. From Home,
-   hold and release #/PF2, then Right and 6. Key 1 plays the RAM clip.
-   Tap # for Levels with keys 5 smoothing, 6 replay volume, 7 RX
-   volume and 8 P25 gain. Tap # again for More, or use key 9 from
-   either of the first two pages. Use Left to go back.
-
 COVERAGE AND PRIVACY
 
 Recent 20 is shared by all logged modes. It can hold up to 20 playable
@@ -133,7 +191,7 @@ permission. Clip saving defaults to Off and is separate from the log.
 The rotated files RP01.BIN through RP20.BIN are in KENWOOD/TH-D74/DMR.
 They contain encoded voice, not WAV audio. Total file payload and
 headers are at most 480,800 bytes, plus card filesystem allocation.
-Studio excludes those voice files from backups. A manual card copy
+CPS excludes those voice files from backups. A manual card copy
 includes them. Keep the matching UI51A/B pair with any private copy.
 
 Press 2 again on P25 recording to stop saving clips and keep the log.
@@ -149,6 +207,7 @@ RECOVERY
 If a write is in progress, keep the cable connected and the power on.
 If the installer has stopped with an error, follow its recovery prompts.
 For rollback, use the saved previous installer for both stages.
+Restore the matching card backup before starting the older release.
 For Kenwood V1.11 use the original
 updater with the following command. Add --check for an offline test.
 
