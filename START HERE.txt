@@ -1,13 +1,38 @@
-K5HDM  |  OpenD74 v1.05  |  TH-D74A  |  27 December 2026
+K5HDM  |  OpenD74 v1.06  |  TH-D74A  |  31 December 2026
 
 EXPERIMENTAL BUILD FOR THE TH-D74A
 
 The Windows CPS includes the same firmware patch as the standalone ZIP.
 Choose one installation method. Supply your own Kenwood V1.11 updater.
-If Menu 991 already reads v1.05, skip the firmware installation.
+If Menu 991 already reads v1.06, skip the firmware installation.
 RX and TX audio settings are unchanged. Hardware tests are pending.
 The Windows portable application is unsigned and has been checked by
 extraction and automated tests. It has not been run on Windows here.
+
+WHAT TO TRY IN v1.06
+
+From single-band Home, hold #/PF2 and release.
+
+* Right > 5 > # > ENT changes YSF data. Soft remains the default.
+  ENT cycles Soft, Hard and Enhanced. Tap 0 for Soft. Enhanced is
+  experimental and can lose frames on some signals. This selection
+  is global. The P25 leveler and smoothing controls are independent.
+* 5 > 0 > press * four times opens Detector for the selected band.
+  Watch peak, signed mean, samples at the numeric limits and the DSP
+  late-block count. Late blocks are shared by A and B and accumulate
+  since startup. They are a timing clue, not an RF error meter.
+* Compare fixed P25 and Auto RX without changing volume or EQ. Check
+  the first word, a longer call, and a quick change of channels.
+* In Windows CPS, choose Tools > Receiver lab. Try the built-in P25
+  demo first. This PC tool does not require a firmware update. Use
+  Band B FM, KISS off, Menu 980 COM + AF/IF Output, Menu 102 Detect.
+  Select the Kenwood USB audio input at 48 kHz when available. Start
+  with low speaker volume. Note the original settings and restore
+  them after testing. The lab only decodes clear conventional signals.
+  It processes the detector input separately from the firmware.
+* Audio > YSF data (global) stages the same choice on the card.
+  Stage RX settings, review changes and write the card separately.
+  Verify your existing levels after the update.
 
 BEFORE YOU START
 
@@ -19,17 +44,17 @@ BEFORE YOU START
 3. Fully charge the battery. Close MCP-D74, older CPS versions and other programs
    using the radio. Firmware writes can erase settings or disable a radio.
 
-WINDOWS WITH OPEND74 CPS v1.05
+WINDOWS WITH OPEND74 CPS v1.06.1
 
-1. Run OpenD74-CPS-v1.05-x64.exe. The portable application is unsigned.
-   In Firmware, select Prepare v1.05. Choose your original Kenwood V1.11
+1. Run OpenD74-CPS-v1.06.1-x64.exe. The portable application is unsigned.
+   In Firmware, select Prepare v1.06. Choose your original Kenwood V1.11
    updater EXE or its ZIP. Wait for both local image checks to pass.
 2. Set Menu 980 to COM + AF/IF Output. With the D74 on normally, connect
    one radio with a USB data cable. Close other radio software.
 3. Check the backup box, type TH-D74, then choose Start installation.
    Follow both stages. Only when prompted, hold PTT + 1 while powering
    on for programming mode. Never interrupt a write.
-4. Restart normally, confirm Menu 991 shows v1.05 and verify TX CLR.
+4. Restart normally, confirm Menu 991 shows v1.06 and verify TX CLR.
    Check the memories and settings. Re-enroll any saved test keys.
 
 STANDALONE COMMAND LINE ON WINDOWS
@@ -41,7 +66,7 @@ STANDALONE COMMAND LINE ON WINDOWS
 
        py install.py --check
 
-   Stop if the version is not v1.05 or the check fails. Wait for the
+   Stop if the version is not v1.06 or the check fails. Wait for the
    message "The firmware is ready."
 3. Set Menu 980 to COM + AF/IF Output. Power on the D74 normally,
    connect a USB data cable and run
@@ -51,12 +76,12 @@ STANDALONE COMMAND LINE ON WINDOWS
    Read the confirmation prompt. Follow BOTH programming stages in
    order, including any requested power cycles. Keep USB and power
    stable during each write. Use both images from the same package.
-4. After a normal reboot verify v1.05 in Menu 991, Menu 654 Off and
+4. After a normal reboot verify v1.06 in Menu 991, Menu 654 Off and
    TX CLR. Check your channel and radio settings. Leave encryption
    off on amateur channels and hotspots.
 
 
-P25 KEYS IN v1.05
+P25 KEYS IN v1.06
 
 Use an isolated, authorized bench and disposable test keys. Keep Menu
 654 Off on amateur channels and hotspots. This build does not provide
@@ -67,11 +92,13 @@ secure key storage. Treat the PC, radio, card and backups as sensitive.
    legacy DES-OFB (16 hex digits each). Give each slot in a pair a
    different Key ID. Decimal IDs range from 1 to 65535. Prefix hex IDs
    with 0x. A Key ID identifies a key and is separate from a talkgroup.
-2. Start with Temporary RX only. Review the chosen slot and confirm.
-   Temporary loads and RAM clears last until restart. Saving a slot
-   replaces its paired card entry and enables it for RX and TX. A
-   saved slot can return after a RAM clear. Forget removes that slot
-   from RAM and the paired card. Recheck status after restarting.
+2. Enter each ID and masked test key in its own row. Start with
+   RX only, temporary. Review one row or choose Review filled slots.
+   Blank rows stay unchanged. CPS verifies each write in order. If a
+   write fails, earlier changes may remain. Read status before retrying.
+   Save to card replaces the selected record and enables TX and RX.
+   Clear RAM only leaves the saved record available at restart. Remove
+   saved + RAM clears both. Review removal actions one row at a time.
 3. Menu 658 selects RX. Auto matches the algorithm and Key ID together.
    You can also select a single slot. Menu 657 selects the outgoing
    slot independently. Menu 654 is the global secure TX switch. Loading
@@ -91,7 +118,7 @@ Do not put keys on a command line. A saved record depends on the
 pairing made during installation. Re-enroll your test keys after
 flashing, including any previously saved A and B keys.
 
-REPLAY A CALL IN v1.05
+REPLAY A CALL IN v1.06
 
 1. In single-band view, hold #/PF2 and release. Press Down, then ENT.
 2. Recent 20 groups repeat transmissions from one caller on the same
